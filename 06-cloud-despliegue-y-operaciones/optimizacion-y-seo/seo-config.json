@@ -1,0 +1,191 @@
+{
+  "project": "Planteles de Aplicación \"Guamán Poma de Ayala\" — UNSCH",
+  "projectType": "corporate-with-app",
+  "canonicalDomain": "https://pagpa.org",
+  "locale": "es-PE",
+  "updatedAt": "2026-11-27",
+  "sources": {
+    "routesMap": "docs/arquitectura/routes-map.json",
+    "designTokens": "docs/design-tokens.json",
+    "landingScope": ".claude/landing-design/scope.json",
+    "implementation": [
+      "frontend/lib/seo/site.ts",
+      "frontend/lib/seo/indexing-rules.ts",
+      "frontend/app/robots.ts",
+      "frontend/app/sitemap.ts",
+      "frontend/worker/index.ts"
+    ]
+  },
+  "organization": {
+    "name": "Planteles de Aplicación \"Guamán Poma de Ayala\" — UNSCH",
+    "url": "https://pagpa.org/",
+    "description": "Portal oficial de los Planteles de Aplicación \"Guamán Poma de Ayala\" de la Universidad Nacional de San Cristóbal de Huamanga (UNSCH) en Ayacucho. Más de 62 años formando líderes en Inicial, Primaria y Secundaria.",
+    "logo": "https://pagpa.org/emblema-unsch.png"
+  },
+  "theme": {
+    "themeColor": "#6B1D2F",
+    "backgroundColor": "#FFFCF8"
+  },
+  "robots": {
+    "allow": [
+      "/"
+    ],
+    "disallow": [
+      "/api/"
+    ],
+    "noindexByMetaAndHeader": [
+      "/intranet",
+      "/kiosco",
+      "/login",
+      "/activar-cuenta",
+      "/activar-apoderado",
+      "/recuperar-clave",
+      "/restablecer-clave",
+      "/verificar",
+      "/tramites"
+    ],
+    "note": "Las rutas noindex no se bloquean en robots.txt para que los rastreadores lean la directiva (SDD-2026-042).",
+    "stagingNoIndexHeader": "X-Robots-Tag: noindex, nofollow"
+  },
+  "redirects": [
+    {
+      "from": "https://www.pagpa.org/*",
+      "to": "https://pagpa.org/*",
+      "status": 301,
+      "implementedIn": "frontend/worker/index.ts"
+    }
+  ],
+  "geo": {
+    "authorAttribution": false,
+    "publishDates": true,
+    "llmsTxtEnabled": false
+  },
+  "analytics": {
+    "searchConsoleVerified": false,
+    "analyticsProvider": "none"
+  },
+  "pages": [
+    {
+      "path": "/",
+      "indexable": true,
+      "title": "Planteles de Aplicación \"Guamán Poma de Ayala\" - UNSCH | Forjando Nuestro Propio Futuro",
+      "description": "Portal oficial de los Planteles de Aplicación \"Guamán Poma de Ayala\" de la Universidad Nacional de San Cristóbal de Huamanga (UNSCH) en Ayacucho. Más de 62 años formando líderes en Inicial, Primaria y Secundaria.",
+      "canonicalUrl": "https://pagpa.org/",
+      "robots": "index, follow",
+      "ogType": "website",
+      "ogImage": "https://pagpa.org/hero-pabellon.png",
+      "locale": "es_PE",
+      "lastModified": "2026-11-27"
+    },
+    {
+      "path": "/niveles",
+      "indexable": true,
+      "title": "Niveles Educativos: Inicial, Primaria y Secundaria | Guamán Poma de Ayala — UNSCH",
+      "description": "Continuidad formativa desde los 3 años en Inicial, pasando por Primaria, hasta el egreso preuniversitario en Secundaria con respaldo de la UNSCH en Ayacucho.",
+      "canonicalUrl": "https://pagpa.org/niveles",
+      "robots": "index, follow",
+      "ogType": "website",
+      "ogImage": "https://pagpa.org/hero-pabellon.png",
+      "locale": "es_PE",
+      "lastModified": "2026-11-27"
+    },
+    {
+      "path": "/admision",
+      "indexable": true,
+      "title": "Admisión 2027: Inicial, Primaria y Secundaria | Guamán Poma de Ayala — UNSCH",
+      "description": "Proceso de admisión 2027 de los Planteles de Aplicación Guamán Poma de Ayala: itinerario, requisitos y postulación a Inicial, Primaria o Secundaria en Ayacucho.",
+      "canonicalUrl": "https://pagpa.org/admision",
+      "robots": "index, follow",
+      "ogType": "website",
+      "ogImage": "https://pagpa.org/hero-pabellon.png",
+      "locale": "es_PE",
+      "lastModified": "2026-11-27"
+    },
+    {
+      "path": "/servicios",
+      "indexable": true,
+      "title": "Servicios e Infraestructura | Planteles de Aplicación Guamán Poma de Ayala — UNSCH",
+      "description": "Espacios, laboratorios y programas complementarios de los Planteles de Aplicación Guamán Poma de Ayala: los 8 servicios institucionales de un entorno educativo integral en Ayacucho.",
+      "canonicalUrl": "https://pagpa.org/servicios",
+      "robots": "index, follow",
+      "ogType": "website",
+      "ogImage": "https://pagpa.org/hero-pabellon.png",
+      "locale": "es_PE",
+      "lastModified": "2026-11-27"
+    },
+    {
+      "path": "/por-que-elegirnos",
+      "indexable": true,
+      "title": "¿Por qué elegirnos? Propuesta Institucional | Guamán Poma de Ayala — UNSCH",
+      "description": "Más de 62 años de tradición educativa con rigor científico, metodologías activas e infraestructura de la UNSCH: los 6 pilares institucionales del Colegio Guamán Poma de Ayala.",
+      "canonicalUrl": "https://pagpa.org/por-que-elegirnos",
+      "robots": "index, follow",
+      "ogType": "website",
+      "ogImage": "https://pagpa.org/hero-pabellon.png",
+      "locale": "es_PE",
+      "lastModified": "2026-11-27"
+    },
+    {
+      "path": "/noticias",
+      "indexable": true,
+      "title": "Noticias y Comunicados Oficiales | Planteles de Aplicación Guamán Poma de Ayala — UNSCH",
+      "description": "Actividades académicas, logros estudiantiles, inauguraciones de obras y avisos oficiales del Colegio de Aplicación Guamán Poma de Ayala (UNSCH) en Ayacucho.",
+      "canonicalUrl": "https://pagpa.org/noticias",
+      "robots": "index, follow",
+      "ogType": "website",
+      "ogImage": "https://pagpa.org/hero-pabellon.png",
+      "locale": "es_PE",
+      "lastModified": "2026-11-27"
+    },
+    {
+      "path": "/testimonios",
+      "indexable": true,
+      "title": "Testimonios y Casos de Éxito | Planteles de Aplicación Guamán Poma de Ayala — UNSCH",
+      "description": "Vivencias de estudiantes, padres de familia y docentes que han hecho de los Planteles de Aplicación Guamán Poma de Ayala el colegio referente de Ayacucho.",
+      "canonicalUrl": "https://pagpa.org/testimonios",
+      "robots": "index, follow",
+      "ogType": "website",
+      "ogImage": "https://pagpa.org/hero-pabellon.png",
+      "locale": "es_PE",
+      "lastModified": "2026-11-27"
+    },
+    {
+      "path": "/contacto",
+      "indexable": true,
+      "title": "Contacto y Mesa de Partes | Planteles de Aplicación Guamán Poma de Ayala — UNSCH",
+      "description": "Sede, teléfonos, correos oficiales y horario de atención de los Planteles de Aplicación Guamán Poma de Ayala (Pasaje San Joaquín 101, Ayacucho). Trámites y consultas de admisión.",
+      "canonicalUrl": "https://pagpa.org/contacto",
+      "robots": "index, follow",
+      "ogType": "website",
+      "ogImage": "https://pagpa.org/hero-pabellon.png",
+      "locale": "es_PE",
+      "lastModified": "2026-11-27"
+    }
+  ],
+  "noindexPages": [
+    {
+      "path": "/login",
+      "title": "Acceso Unificado Multirrol | Intranet Guamán Poma de Ayala — UNSCH",
+      "description": "Portal de autenticación institucional para estudiantes, docentes, apoderados y personal administrativo de los Planteles de Aplicación Guamán Poma de Ayala (UNSCH).",
+      "robots": "noindex, follow",
+      "canonicalUrl": null,
+      "inSitemap": false
+    },
+    {
+      "path": "/verificar",
+      "title": "Verificador Criptográfico Público QR (SHA-256) | Planteles Guamán Poma de Ayala — UNSCH",
+      "description": "Servicio público de verificación criptográfica de libretas de notas, certificados de estudios y constancias oficiales emitidas por los Planteles de Aplicación Guamán Poma de Ayala (UNSCH).",
+      "robots": "noindex, nofollow",
+      "canonicalUrl": null,
+      "inSitemap": false
+    },
+    {
+      "path": "/tramites/consulta",
+      "title": "Mesa de Partes Virtual y Seguimiento de Trámites | Planteles Guamán Poma de Ayala — UNSCH",
+      "description": "Portal público de Mesa de Partes Virtual para el registro de solicitudes, certificados, consultas y seguimiento ciudadano de expedientes en los Planteles de Aplicación Guamán Poma de Ayala (UNSCH).",
+      "robots": "noindex, nofollow",
+      "canonicalUrl": null,
+      "inSitemap": false
+    }
+  ]
+}

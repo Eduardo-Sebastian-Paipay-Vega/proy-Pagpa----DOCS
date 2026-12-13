@@ -1,0 +1,2383 @@
+{
+  "project": "Planteles de Aplicación Guamán Poma de Ayala — UNSCH",
+  "updatedAt": "2026-11-27",
+  "sources": {
+    "planMaestro": null,
+    "landingScope": ".claude/landing-design/scope.json",
+    "detectedRfsCount": 0
+  },
+  "architecture": {
+    "frontends": [
+      {
+        "id": "FE_PUB",
+        "label": "Portal Público (landing)",
+        "stack": "Next.js"
+      },
+      {
+        "id": "FE_APP",
+        "label": "Sistema Interno (RBAC)",
+        "stack": "Next.js"
+      },
+      {
+        "id": "FE_SYS",
+        "label": "Pantallas de Error y Estado",
+        "stack": "system-state-screens"
+      }
+    ],
+    "backends": [
+      {
+        "id": "BE_API",
+        "label": "API REST (Express)",
+        "prefix": "/api/v1"
+      }
+    ],
+    "datastores": [
+      {
+        "id": "DB_1",
+        "label": "Cloudflare D1"
+      }
+    ]
+  },
+  "frontendRoutes": [
+    {
+      "path": "/",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Inicio del portal público",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/niveles",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/niveles/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Página pública /niveles",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/admision",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/admision/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Página pública /admision",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/servicios",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/servicios/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Página pública /servicios",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/por-que-elegirnos",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/por-que-elegirnos/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Página pública /por-que-elegirnos",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/noticias",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/noticias/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Página pública /noticias",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/proyecto",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/proyecto/page.tsx",
+      "rf": [
+        "RF-71"
+      ],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Página pública /proyecto (visión general del proyecto digital IS-480)",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/proyecto/intranet",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/proyecto/intranet/page.tsx",
+      "rf": [
+        "RF-71"
+      ],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Página pública /proyecto/intranet (desarrollo de la intranet escolar)",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/proyecto/app-asistencias",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/proyecto/app-asistencias/page.tsx",
+      "rf": [
+        "RF-71"
+      ],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Página pública /proyecto/app-asistencias (hoja de ruta Fase 3)",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/proyecto/equipo",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/proyecto/equipo/page.tsx",
+      "rf": [
+        "RF-71"
+      ],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Página pública /proyecto/equipo (5 squads SSU IS-480)",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/testimonios",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/testimonios/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Página pública /testimonios",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/contacto",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/contacto/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Página pública /contacto",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/login",
+      "group": "auth",
+      "module": "autenticacion",
+      "file": "frontend/app/(intranet)/login/page.tsx",
+      "rf": [
+        "RF-01"
+      ],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Inicio de sesión",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/401",
+      "group": "system",
+      "module": "sistema-errores",
+      "file": "frontend/app/(system)/401/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Sesión expirada / No autenticado",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/403",
+      "group": "system",
+      "module": "sistema-errores",
+      "file": "frontend/app/(system)/403/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Acceso restringido por RBAC",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/404",
+      "group": "system",
+      "module": "sistema-errores",
+      "file": "",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Recurso o ruta no encontrada",
+      "status": "PLANNED"
+    },
+    {
+      "path": "/500",
+      "group": "system",
+      "module": "sistema-errores",
+      "file": "",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Error interno con traceId",
+      "status": "PLANNED"
+    },
+    {
+      "path": "/503",
+      "group": "system",
+      "module": "sistema-errores",
+      "file": "",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Mantenimiento / Servicio degradado",
+      "status": "PLANNED"
+    },
+    {
+      "path": "/offline",
+      "group": "system",
+      "module": "sistema-errores",
+      "file": "frontend/app/(system)/offline/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Sin conexión de red",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/400",
+      "group": "system",
+      "module": "sistema-errores",
+      "file": "frontend/app/(system)/400/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/429",
+      "group": "system",
+      "module": "sistema-errores",
+      "file": "frontend/app/(system)/429/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/502",
+      "group": "system",
+      "module": "sistema-errores",
+      "file": "frontend/app/(system)/502/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/504",
+      "group": "system",
+      "module": "sistema-errores",
+      "file": "frontend/app/(system)/504/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/activar-apoderado",
+      "group": "auth",
+      "module": "activar-apoderado",
+      "file": "frontend/app/(intranet)/activar-apoderado/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/activar-cuenta",
+      "group": "auth",
+      "module": "activar-cuenta",
+      "file": "frontend/app/(intranet)/activar-cuenta/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/error-servidor",
+      "group": "system",
+      "module": "sistema-errores",
+      "file": "frontend/app/(system)/error-servidor/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/estados-sistema",
+      "group": "system",
+      "module": "sistema-errores",
+      "file": "frontend/app/(system)/estados-sistema/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet",
+      "group": "internal",
+      "module": "intranet",
+      "file": "frontend/app/(intranet)/intranet/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/administracion",
+      "group": "internal",
+      "module": "administracion",
+      "file": "frontend/app/(intranet)/intranet/administracion/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/administracion/anio-escolar",
+      "group": "internal",
+      "module": "administracion",
+      "file": "frontend/app/(intranet)/intranet/administracion/anio-escolar/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/administracion/apoderados",
+      "group": "internal",
+      "module": "administracion",
+      "file": "frontend/app/(intranet)/intranet/administracion/apoderados/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/administracion/escalas",
+      "group": "internal",
+      "module": "administracion",
+      "file": "frontend/app/(intranet)/intranet/administracion/escalas/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/administracion/roles",
+      "group": "internal",
+      "module": "administracion",
+      "file": "frontend/app/(intranet)/intranet/administracion/roles/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/administracion/usuarios",
+      "group": "internal",
+      "module": "administracion",
+      "file": "frontend/app/(intranet)/intranet/administracion/usuarios/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/analitica",
+      "group": "internal",
+      "module": "analitica",
+      "file": "frontend/app/(intranet)/intranet/analitica/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/analitica/desercion",
+      "group": "internal",
+      "module": "analitica",
+      "file": "frontend/app/(intranet)/intranet/analitica/desercion/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/analitica/estudiante/[id]/360",
+      "group": "internal",
+      "module": "analitica",
+      "file": "frontend/app/(intranet)/intranet/analitica/estudiante/[id]/360/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/analitica/impacto-ssu",
+      "group": "internal",
+      "module": "analitica",
+      "file": "frontend/app/(intranet)/intranet/analitica/impacto-ssu/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/analitica/mapas-calor",
+      "group": "internal",
+      "module": "analitica",
+      "file": "frontend/app/(intranet)/intranet/analitica/mapas-calor/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/analitica/tablero-directivo",
+      "group": "internal",
+      "module": "analitica",
+      "file": "frontend/app/(intranet)/intranet/analitica/tablero-directivo/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/asistencia",
+      "group": "internal",
+      "module": "asistencia",
+      "file": "frontend/app/(intranet)/intranet/asistencia/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/asistencia/aula",
+      "group": "internal",
+      "module": "asistencia",
+      "file": "frontend/app/(intranet)/intranet/asistencia/aula/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/asistencia/carnes",
+      "group": "internal",
+      "module": "asistencia",
+      "file": "frontend/app/(intranet)/intranet/asistencia/carnes/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/asistencia/justificaciones",
+      "group": "internal",
+      "module": "asistencia",
+      "file": "frontend/app/(intranet)/intranet/asistencia/justificaciones/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/auditoria",
+      "group": "internal",
+      "module": "auditoria",
+      "file": "frontend/app/(intranet)/intranet/auditoria/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/calificaciones",
+      "group": "internal",
+      "module": "calificaciones",
+      "file": "frontend/app/(intranet)/intranet/calificaciones/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/calificaciones/actividades",
+      "group": "internal",
+      "module": "calificaciones",
+      "file": "frontend/app/(intranet)/intranet/calificaciones/actividades/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/calificaciones/conclusiones",
+      "group": "internal",
+      "module": "calificaciones",
+      "file": "frontend/app/(intranet)/intranet/calificaciones/conclusiones/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/calificaciones/planilla",
+      "group": "internal",
+      "module": "calificaciones",
+      "file": "frontend/app/(intranet)/intranet/calificaciones/planilla/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/calificaciones/rectificaciones",
+      "group": "internal",
+      "module": "calificaciones",
+      "file": "frontend/app/(intranet)/intranet/calificaciones/rectificaciones/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/citas",
+      "group": "internal",
+      "module": "citas",
+      "file": "frontend/app/(intranet)/intranet/citas/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/configuracion/anio-escolar",
+      "group": "internal",
+      "module": "configuracion",
+      "file": "frontend/app/(intranet)/intranet/configuracion/anio-escolar/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/configuracion/escalas",
+      "group": "internal",
+      "module": "configuracion",
+      "file": "frontend/app/(intranet)/intranet/configuracion/escalas/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/docentes/jornada",
+      "group": "internal",
+      "module": "docentes",
+      "file": "frontend/app/(intranet)/intranet/docentes/jornada/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/libretas",
+      "group": "internal",
+      "module": "libretas",
+      "file": "frontend/app/(intranet)/intranet/libretas/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/matricula",
+      "group": "internal",
+      "module": "matricula",
+      "file": "frontend/app/(intranet)/intranet/matricula/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/matricula/nominas",
+      "group": "internal",
+      "module": "matricula",
+      "file": "frontend/app/(intranet)/intranet/matricula/nominas/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/mis-calificaciones",
+      "group": "internal",
+      "module": "mis-calificaciones",
+      "file": "frontend/app/(intranet)/intranet/mis-calificaciones/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/notificaciones",
+      "group": "internal",
+      "module": "notificaciones",
+      "file": "frontend/app/(intranet)/intranet/notificaciones/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/perfil",
+      "group": "internal",
+      "module": "perfil",
+      "file": "frontend/app/(intranet)/intranet/perfil/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/practicantes/fichas",
+      "group": "internal",
+      "module": "practicantes",
+      "file": "frontend/app/(intranet)/intranet/practicantes/fichas/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/practicantes/horas",
+      "group": "internal",
+      "module": "practicantes",
+      "file": "frontend/app/(intranet)/intranet/practicantes/horas/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/secretaria",
+      "group": "internal",
+      "module": "secretaria",
+      "file": "frontend/app/(intranet)/intranet/secretaria/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/secretaria/actas",
+      "group": "internal",
+      "module": "secretaria",
+      "file": "frontend/app/(intranet)/intranet/secretaria/actas/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/secretaria/certificados",
+      "group": "internal",
+      "module": "secretaria",
+      "file": "frontend/app/(intranet)/intranet/secretaria/certificados/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/secretaria/cuadro-merito",
+      "group": "internal",
+      "module": "secretaria",
+      "file": "frontend/app/(intranet)/intranet/secretaria/cuadro-merito/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/secretaria/libretas",
+      "group": "internal",
+      "module": "secretaria",
+      "file": "frontend/app/(intranet)/intranet/secretaria/libretas/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/secretaria/mesa-partes",
+      "group": "internal",
+      "module": "secretaria",
+      "file": "frontend/app/(intranet)/intranet/secretaria/mesa-partes/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/secretaria/portal",
+      "group": "internal",
+      "module": "secretaria",
+      "file": "frontend/app/(intranet)/intranet/secretaria/portal/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/secretaria/siagie",
+      "group": "internal",
+      "module": "secretaria",
+      "file": "frontend/app/(intranet)/intranet/secretaria/siagie/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/usuarios",
+      "group": "internal",
+      "module": "usuarios",
+      "file": "frontend/app/(intranet)/intranet/usuarios/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/kiosco",
+      "group": "terminal",
+      "module": "kiosco",
+      "file": "frontend/app/kiosco/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/mantenimiento",
+      "group": "system",
+      "module": "sistema-errores",
+      "file": "frontend/app/(system)/mantenimiento/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/noticias/[slug]",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/noticias/[slug]/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Detalle de noticia (SSR, indexable; 404 real si el slug no existe — SDD-2026-043)",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/recuperar-clave",
+      "group": "auth",
+      "module": "recuperar-clave",
+      "file": "frontend/app/(intranet)/recuperar-clave/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/restablecer-clave",
+      "group": "auth",
+      "module": "restablecer-clave",
+      "file": "frontend/app/(intranet)/restablecer-clave/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/tramites/consulta",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/tramites/consulta/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Consulta de trámite de Mesa de Partes. Pública pero noindex + no-referrer (SDD-2026-042)",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/verificar",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/verificar/page.tsx",
+      "rf": [
+        "RF-60"
+      ],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Verificador público de documentos. Pública pero noindex + no-referrer (SDD-2026-042)",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/verificar/[token]",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/verificar/[token]/page.tsx",
+      "rf": [
+        "RF-60"
+      ],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Resultado de verificación por token QR. Pública pero noindex + no-referrer (SDD-2026-042)",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/verificar/credencial/[codigo]",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/verificar/credencial/[codigo]/page.tsx",
+      "rf": [
+        "RF-60"
+      ],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "Verificación de credencial. Pública pero noindex + no-referrer (SDD-2026-042)",
+      "status": "IMPLEMENTED"
+    }
+  ],
+  "frontendBoundaries": [
+    {
+      "type": "error",
+      "file": "frontend/app/(intranet)/intranet/error.tsx"
+    },
+    {
+      "type": "loading",
+      "file": "frontend/app/(intranet)/intranet/loading.tsx"
+    },
+    {
+      "type": "not-found",
+      "file": "frontend/app/(intranet)/intranet/not-found.tsx"
+    },
+    {
+      "type": "error",
+      "file": "frontend/app/error.tsx"
+    },
+    {
+      "type": "global-error",
+      "file": "frontend/app/global-error.tsx"
+    },
+    {
+      "type": "not-found",
+      "file": "frontend/app/not-found.tsx"
+    }
+  ],
+  "backendEndpoints": [
+    {
+      "method": "GET",
+      "path": "/api/v1/health",
+      "service": "backend",
+      "router": "health",
+      "file": "backend/src/routes/health.routes.ts",
+      "auth": "public",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "service": "backend",
+      "router": "app.ts",
+      "file": "backend/src/app.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/academics/enrollments",
+      "service": "backend",
+      "router": "academics",
+      "file": "backend/src/routes/academics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/academics/enrollments",
+      "service": "backend",
+      "router": "academics",
+      "file": "backend/src/routes/academics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/academics/enrollments/:id/status",
+      "service": "backend",
+      "router": "academics",
+      "file": "backend/src/routes/academics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/academics/enrollments/import-siagie",
+      "service": "backend",
+      "router": "academics",
+      "file": "backend/src/routes/academics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/academics/enrollments/imports",
+      "service": "backend",
+      "router": "academics",
+      "file": "backend/src/routes/academics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/academics/sections",
+      "service": "backend",
+      "router": "academics",
+      "file": "backend/src/routes/academics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/academics/sections/:id/tutor",
+      "service": "backend",
+      "router": "academics",
+      "file": "backend/src/routes/academics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/academic/heatmap",
+      "service": "backend",
+      "router": "analytics",
+      "file": "backend/src/routes/analytics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/academic/merit-ranking",
+      "service": "backend",
+      "router": "analytics",
+      "file": "backend/src/routes/analytics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/appointments",
+      "service": "backend",
+      "router": "analytics",
+      "file": "backend/src/routes/analytics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/analytics/appointments",
+      "service": "backend",
+      "router": "analytics",
+      "file": "backend/src/routes/analytics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/analytics/appointments/:id",
+      "service": "backend",
+      "router": "analytics",
+      "file": "backend/src/routes/analytics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/appointments/slots",
+      "service": "backend",
+      "router": "analytics",
+      "file": "backend/src/routes/analytics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/analytics/appointments/slots",
+      "service": "backend",
+      "router": "analytics",
+      "file": "backend/src/routes/analytics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/attendance/daily-heatmap",
+      "service": "backend",
+      "router": "analytics",
+      "file": "backend/src/routes/analytics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/attendance/risk-dropout",
+      "service": "backend",
+      "router": "analytics",
+      "file": "backend/src/routes/analytics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/cache/stats",
+      "service": "backend",
+      "router": "analytics",
+      "file": "backend/src/routes/analytics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/compliance/teachers",
+      "service": "backend",
+      "router": "analytics",
+      "file": "backend/src/routes/analytics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/ssu/impact",
+      "service": "backend",
+      "router": "analytics",
+      "file": "backend/src/routes/analytics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/analytics/ssu/impact/:id",
+      "service": "backend",
+      "router": "analytics",
+      "file": "backend/src/routes/analytics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/student/:studentId/radar-360",
+      "service": "backend",
+      "router": "analytics",
+      "file": "backend/src/routes/analytics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/attendance/:id/justify",
+      "service": "backend",
+      "router": "attendance",
+      "file": "backend/src/routes/attendance.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attendance/internships",
+      "service": "backend",
+      "router": "attendance",
+      "file": "backend/src/routes/attendance.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/attendance/internships/:id/validate",
+      "service": "backend",
+      "router": "attendance",
+      "file": "backend/src/routes/attendance.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/attendance/internships/check-in",
+      "service": "backend",
+      "router": "attendance",
+      "file": "backend/src/routes/attendance.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attendance/qr/:studentId",
+      "service": "backend",
+      "router": "attendance",
+      "file": "backend/src/routes/attendance.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/attendance/qr/issue",
+      "service": "backend",
+      "router": "attendance",
+      "file": "backend/src/routes/attendance.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attendance/records",
+      "service": "backend",
+      "router": "attendance",
+      "file": "backend/src/routes/attendance.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/attendance/scan",
+      "service": "backend",
+      "router": "attendance",
+      "file": "backend/src/routes/attendance.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/attendance/sync-batch",
+      "service": "backend",
+      "router": "attendance",
+      "file": "backend/src/routes/attendance.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/audit/export.pdf",
+      "service": "backend",
+      "router": "audit",
+      "file": "backend/src/routes/audit.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/audit/logs",
+      "service": "backend",
+      "router": "audit",
+      "file": "backend/src/routes/audit.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/audit/verify-chain",
+      "service": "backend",
+      "router": "audit",
+      "file": "backend/src/routes/audit.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/activate",
+      "service": "backend",
+      "router": "auth",
+      "file": "backend/src/routes/auth.routes.ts",
+      "auth": "public",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/forgot-password",
+      "service": "backend",
+      "router": "auth",
+      "file": "backend/src/routes/auth.routes.ts",
+      "auth": "public",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "service": "backend",
+      "router": "auth",
+      "file": "backend/src/routes/auth.routes.ts",
+      "auth": "public",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "service": "backend",
+      "router": "auth",
+      "file": "backend/src/routes/auth.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "service": "backend",
+      "router": "auth",
+      "file": "backend/src/routes/auth.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/refresh-token",
+      "service": "backend",
+      "router": "auth",
+      "file": "backend/src/routes/auth.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/reset-password",
+      "service": "backend",
+      "router": "auth",
+      "file": "backend/src/routes/auth.routes.ts",
+      "auth": "public",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/credentials/",
+      "service": "backend",
+      "router": "credentials",
+      "file": "backend/src/routes/credentials.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/credentials/issue",
+      "service": "backend",
+      "router": "credentials",
+      "file": "backend/src/routes/credentials.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/credentials/photo",
+      "service": "backend",
+      "router": "credentials",
+      "file": "backend/src/routes/credentials.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/credentials/revoke",
+      "service": "backend",
+      "router": "credentials",
+      "file": "backend/src/routes/credentials.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/curriculum/activities",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/curriculum/activities",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/curriculum/alerts",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/curriculum/alerts/evaluate",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/curriculum/courses",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/curriculum/courses",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/curriculum/courses/:courseId/competencies",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/curriculum/deadlines",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/curriculum/deadlines",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/curriculum/study-plans",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/curriculum/study-plans",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/curriculum/teaching-loads",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/curriculum/teaching-loads",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/documents/",
+      "service": "backend",
+      "router": "documents",
+      "file": "backend/src/routes/documents.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/documents/issue",
+      "service": "backend",
+      "router": "documents",
+      "file": "backend/src/routes/documents.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/documents/requests",
+      "service": "backend",
+      "router": "documents",
+      "file": "backend/src/routes/documents.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/documents/requests/:id/resolve",
+      "service": "backend",
+      "router": "documents",
+      "file": "backend/src/routes/documents.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/documents/requests/list",
+      "service": "backend",
+      "router": "documents",
+      "file": "backend/src/routes/documents.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/grades/batch",
+      "service": "backend",
+      "router": "grades",
+      "file": "backend/src/routes/grades.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/grades/conclusions",
+      "service": "backend",
+      "router": "grades",
+      "file": "backend/src/routes/grades.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/grades/conclusions/bank",
+      "service": "backend",
+      "router": "grades",
+      "file": "backend/src/routes/grades.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/grades/evaluations",
+      "service": "backend",
+      "router": "grades",
+      "file": "backend/src/routes/grades.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/grades/evaluations",
+      "service": "backend",
+      "router": "grades",
+      "file": "backend/src/routes/grades.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/grades/import-excel",
+      "service": "backend",
+      "router": "grades",
+      "file": "backend/src/routes/grades.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/grades/periods",
+      "service": "backend",
+      "router": "grades",
+      "file": "backend/src/routes/grades.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/grades/publish",
+      "service": "backend",
+      "router": "grades",
+      "file": "backend/src/routes/grades.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/grades/sheet",
+      "service": "backend",
+      "router": "grades",
+      "file": "backend/src/routes/grades.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/guardians/activate",
+      "service": "backend",
+      "router": "guardians",
+      "file": "backend/src/routes/guardians.routes.ts",
+      "auth": "public",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/guardians/consent",
+      "service": "backend",
+      "router": "guardians",
+      "file": "backend/src/routes/guardians.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/guardians/consent",
+      "service": "backend",
+      "router": "guardians",
+      "file": "backend/src/routes/guardians.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/guardians/invitations",
+      "service": "backend",
+      "router": "guardians",
+      "file": "backend/src/routes/guardians.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/guardians/links",
+      "service": "backend",
+      "router": "guardians",
+      "file": "backend/src/routes/guardians.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/guardians/links",
+      "service": "backend",
+      "router": "guardians",
+      "file": "backend/src/routes/guardians.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/guardians/links/:guardianId/:studentId",
+      "service": "backend",
+      "router": "guardians",
+      "file": "backend/src/routes/guardians.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/guardians/students",
+      "service": "backend",
+      "router": "guardians",
+      "file": "backend/src/routes/guardians.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications/",
+      "service": "backend",
+      "router": "notifications",
+      "file": "backend/src/routes/notifications.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/notifications/",
+      "service": "backend",
+      "router": "notifications",
+      "file": "backend/src/routes/notifications.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/notifications/:id/read",
+      "service": "backend",
+      "router": "notifications",
+      "file": "backend/src/routes/notifications.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications/preferences",
+      "service": "backend",
+      "router": "notifications",
+      "file": "backend/src/routes/notifications.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/notifications/preferences/:category",
+      "service": "backend",
+      "router": "notifications",
+      "file": "backend/src/routes/notifications.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/notifications/unread-count",
+      "service": "backend",
+      "router": "notifications",
+      "file": "backend/src/routes/notifications.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/school/institution",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/school/institution",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/school/periods/:id/close",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/school/scales/:id/approve",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/school/sites",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/school/sites",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/school/sites/:id",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/school/years",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/school/years",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/school/years/:id/activate",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "public",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/school/years/:id/non-school-days",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/school/years/:id/non-school-days",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/school/years/:id/periods",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/school/years/:id/periods",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/school/years/:id/scales",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/school/years/:id/scales",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/school/years/:id/sections",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/school/years/:id/sections",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/users/:id",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/:id/deactivate",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/:id/document",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/:id/dynamic-roles",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/:id/invite",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/:id/reactivate",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/:id/roles",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/dynamic-permissions",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/dynamic-permissions",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/dynamic-roles",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/dynamic-roles",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/import/commit",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/import/preview",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/me",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/users/me",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/users/me/change-password",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/users/me/preferences",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/permissions",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/persons",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/users/roles",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/users/roles/:id/permissions",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    }
+  ],
+  "websockets": [
+    {
+      "path": "/api/v1/grades/live",
+      "service": "backend",
+      "file": "backend/squad_3_calificaciones/src/app.ts",
+      "authProtocol": "bearer",
+      "events": [],
+      "rf": []
+    }
+  ],
+  "systemErrorsAndLogs": {
+    "responseEnvelope": "{ success, data | error: { code, message }, timestamp }",
+    "correlationHeader": "X-Request-Id",
+    "versionHeader": "X-Min-App-Version",
+    "piiLogSanitization": "Omitir URLs con query strings sensibles, DNI y tokens en logs HTTP/consola.",
+    "auditTrail": "Registrar mutaciones críticas, lecturas de auditoría y denegaciones RBAC (ACCESS_DENIED)."
+  },
+  "findings": []
+}

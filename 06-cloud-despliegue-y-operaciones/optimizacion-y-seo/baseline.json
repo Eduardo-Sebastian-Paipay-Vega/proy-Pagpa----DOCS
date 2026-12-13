@@ -1,0 +1,13 @@
+{
+  "capturedAt": "2026-11-27T16:27:11.593Z",
+  "preset": "balanced",
+  "totalAssets": 148,
+  "totalAssetKb": 402638.2,
+  "oversizedImages": 69,
+  "counts": {
+    "total": 97,
+    "critical": 69,
+    "high": 0
+  },
+  "seoBridgeConfigured": true
+}
