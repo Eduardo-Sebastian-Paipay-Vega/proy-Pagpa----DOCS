@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-13T12:43:08Z",
+  "generated_at_utc": "2026-12-13T12:45:51Z",
   "target_repository": "https://github.com/Eduardo-Sebastian-Paipay-Vega/proy-Pagpa----DOCS",
   "total_files": 798,
   "files": [
@@ -7,8 +7,8 @@
       "source_repo": "school-management-system",
       "source": "AGENTS.md",
       "dest": "00-gobernanza-y-alcance/directivas-agentes-y-squads.md",
-      "size_bytes": 17663,
-      "sha256": "9093aa27042f24fba057768c010678a0f058f5ad5ce048e5991e41dddf47ce81"
+      "size_bytes": 18144,
+      "sha256": "2ac3170b3b7660592f964fe1384c45229cf976f7905d8ddddb0af0fb7eb402ce"
     },
     {
       "source_repo": "school-management-system",
@@ -84,8 +84,8 @@
       "source_repo": "school-management-system",
       "source": "README.md",
       "dest": "00-gobernanza-y-alcance/vision-general-sistema.md",
-      "size_bytes": 30882,
-      "sha256": "4c7c7e01eb6e77502f893a64cc0f4901f1f147a70a1c1b5c53d930a77ec24555"
+      "size_bytes": 31416,
+      "sha256": "d236d89c3ee98f0908448a8273bae0141d744ccac1d144a2cb895b3d27b57d22"
     },
     {
       "source_repo": "school-management-system",

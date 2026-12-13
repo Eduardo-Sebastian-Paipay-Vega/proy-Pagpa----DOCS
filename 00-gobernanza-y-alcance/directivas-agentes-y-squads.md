@@ -20,6 +20,9 @@
 > [!NOTE]
 > **Ubicaciones canónicas del código:** antes de crear carpetas, módulos, rutas, endpoints o migraciones, consultar [`docs/architecture/`](../03-arquitectura-y-diseno/arquitectura-aplicada/00-auditoria-inicial.md) (mapa modular, reglas de frontend/backend/BD) y la [matriz RF → arquitectura](../02-ingenieria-requisitos/trazabilidad/matriz-rf-arquitectura.md). Esos documentos aplican los ADR de `D - Base 1 - 01092026/Fase 2/Arquitectura/ADR/`; si discrepan, mandan los ADR y se corrige la documentación.
 
+> [!NOTE]
+> **Repositorio Maestro de Documentación Estandarizada:** Toda la documentación consolidada y relacionada del ecosistema (Web, API y App Móvil) se publica de forma estandarizada en [`https://github.com/Eduardo-Sebastian-Paipay-Vega/proy-Pagpa----DOCS`](https://github.com/Eduardo-Sebastian-Paipay-Vega/proy-Pagpa----DOCS). Ver correspondencia y sincronización (`py scripts/sync-docs-repo.py`) en [`docs/REPOSITORIO_CENTRAL_DOCS.md`](repositorio-central-docs.md).
+
 ---
 
 ## 1. Contexto del Proyecto y Squads

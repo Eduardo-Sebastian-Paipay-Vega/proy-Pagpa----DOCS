@@ -14,11 +14,14 @@
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white)](https://www.docker.com/)
 [![Vercel](https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 [![Git Flow](https://img.shields.io/badge/Git_Branches-main_%7C_dev-orange?style=for-the-badge&logo=git&logoColor=white)](https://github.com/Eduardo-Sebastian-Paipay-Vega/school-management-system)
+[![Docs Centrales](https://img.shields.io/badge/Docs_Maestros-proy--Pagpa----DOCS-0F172A?style=for-the-badge&logo=readthedocs)](https://github.com/Eduardo-Sebastian-Paipay-Vega/proy-Pagpa----DOCS)
 [![Licencia](https://img.shields.io/badge/Licencia-MIT-blue.svg?style=for-the-badge)](LICENSE)
 
 </div>
 
 ---
+
+> 📚 **Repositorio Central de Documentación Estandarizada:** [`Eduardo-Sebastian-Paipay-Vega/proy-Pagpa----DOCS`](https://github.com/Eduardo-Sebastian-Paipay-Vega/proy-Pagpa----DOCS) — Guía de vinculación y sincronización (`py scripts/sync-docs-repo.py`) en [`docs/REPOSITORIO_CENTRAL_DOCS.md`](repositorio-central-docs.md).
 
 <!-- PROJECT-HEALTH:START -->
 ## 📊 ESTADO ACTUAL DEL PROYECTO
