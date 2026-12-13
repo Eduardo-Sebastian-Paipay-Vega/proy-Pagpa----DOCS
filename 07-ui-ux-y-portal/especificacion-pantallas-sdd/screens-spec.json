@@ -1,0 +1,3171 @@
+{
+  "project": "school-management-system",
+  "updatedAt": "2026-12-13",
+  "stack": {
+    "frontend": "Next.js",
+    "ui_libraries": [
+      "PrimeReact",
+      "shadcn/ui + Radix UI"
+    ],
+    "css_framework": "Tailwind CSS"
+  },
+  "sources": {
+    "routesMap": "docs/arquitectura/routes-map.json",
+    "planMaestro": null,
+    "designTokens": "docs/diseno/design-tokens.json",
+    "detectedRfsCount": 0,
+    "detectedCusCount": 0
+  },
+  "screens": [
+    {
+      "id": "SCR-001",
+      "name": "Inicio del portal público",
+      "path": "/",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Inicio del portal público",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-002",
+      "name": "Página pública /niveles",
+      "path": "/niveles",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Página pública /niveles",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-003",
+      "name": "Página pública /admision",
+      "path": "/admision",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Página pública /admision",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-004",
+      "name": "Página pública /servicios",
+      "path": "/servicios",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Página pública /servicios",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-005",
+      "name": "Página pública /por-que-elegirnos",
+      "path": "/por-que-elegirnos",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Página pública /por-que-elegirnos",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-006",
+      "name": "Página pública /noticias",
+      "path": "/noticias",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Página pública /noticias",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-007",
+      "name": "Página pública /proyecto (visión general del proyecto digital IS-480)",
+      "path": "/proyecto",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [
+        "RF-71"
+      ],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Página pública /proyecto (visión general del proyecto digital IS-480)",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-008",
+      "name": "Página pública /proyecto/intranet (desarrollo de la intranet escolar)",
+      "path": "/proyecto/intranet",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [
+        "RF-71"
+      ],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Página pública /proyecto/intranet (desarrollo de la intranet escolar)",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-009",
+      "name": "Página pública /proyecto/app-asistencias (hoja de ruta Fase 3)",
+      "path": "/proyecto/app-asistencias",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [
+        "RF-71"
+      ],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Página pública /proyecto/app-asistencias (hoja de ruta Fase 3)",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-010",
+      "name": "Página pública /proyecto/equipo (5 squads SSU IS-480)",
+      "path": "/proyecto/equipo",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [
+        "RF-71"
+      ],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Página pública /proyecto/equipo (5 squads SSU IS-480)",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-011",
+      "name": "Página pública /testimonios",
+      "path": "/testimonios",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Página pública /testimonios",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-012",
+      "name": "Página pública /contacto",
+      "path": "/contacto",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Página pública /contacto",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-013",
+      "name": "Inicio de sesión",
+      "path": "/login",
+      "module": "autenticacion",
+      "group": "auth",
+      "rf": [
+        "RF-01"
+      ],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Inicio de sesión",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "AuthCardLayout (Centrado, sin sidebar)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Formulario validado con feedback de error"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-014",
+      "name": "Sesión expirada / No autenticado",
+      "path": "/401",
+      "module": "sistema-errores",
+      "group": "system",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Sesión expirada / No autenticado",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "SystemStateCenteredLayout (Error / Estado del sistema)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-015",
+      "name": "Acceso restringido por RBAC",
+      "path": "/403",
+      "module": "sistema-errores",
+      "group": "system",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Acceso restringido por RBAC",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "SystemStateCenteredLayout (Error / Estado del sistema)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-016",
+      "name": "Recurso o ruta no encontrada",
+      "path": "/404",
+      "module": "sistema-errores",
+      "group": "system",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Recurso o ruta no encontrada",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "SystemStateCenteredLayout (Error / Estado del sistema)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-017",
+      "name": "Error interno con traceId",
+      "path": "/500",
+      "module": "sistema-errores",
+      "group": "system",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Error interno con traceId",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "SystemStateCenteredLayout (Error / Estado del sistema)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-018",
+      "name": "Mantenimiento / Servicio degradado",
+      "path": "/503",
+      "module": "sistema-errores",
+      "group": "system",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Mantenimiento / Servicio degradado",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "SystemStateCenteredLayout (Error / Estado del sistema)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-019",
+      "name": "Sin conexión de red",
+      "path": "/offline",
+      "module": "sistema-errores",
+      "group": "system",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Sin conexión de red",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "SystemStateCenteredLayout (Error / Estado del sistema)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-020",
+      "name": "400",
+      "path": "/400",
+      "module": "sistema-errores",
+      "group": "system",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /400.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "SystemStateCenteredLayout (Error / Estado del sistema)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-021",
+      "name": "429",
+      "path": "/429",
+      "module": "sistema-errores",
+      "group": "system",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /429.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "SystemStateCenteredLayout (Error / Estado del sistema)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-022",
+      "name": "502",
+      "path": "/502",
+      "module": "sistema-errores",
+      "group": "system",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /502.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "SystemStateCenteredLayout (Error / Estado del sistema)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-023",
+      "name": "504",
+      "path": "/504",
+      "module": "sistema-errores",
+      "group": "system",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /504.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "SystemStateCenteredLayout (Error / Estado del sistema)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-024",
+      "name": "Activar apoderado",
+      "path": "/activar-apoderado",
+      "module": "activar-apoderado",
+      "group": "auth",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /activar-apoderado.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "AuthCardLayout (Centrado, sin sidebar)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Formulario validado con feedback de error"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-025",
+      "name": "Activar cuenta",
+      "path": "/activar-cuenta",
+      "module": "activar-cuenta",
+      "group": "auth",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /activar-cuenta.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "AuthCardLayout (Centrado, sin sidebar)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Formulario validado con feedback de error"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-026",
+      "name": "Error servidor",
+      "path": "/error-servidor",
+      "module": "sistema-errores",
+      "group": "system",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /error-servidor.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "SystemStateCenteredLayout (Error / Estado del sistema)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-027",
+      "name": "Estados sistema",
+      "path": "/estados-sistema",
+      "module": "sistema-errores",
+      "group": "system",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /estados-sistema.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "SystemStateCenteredLayout (Error / Estado del sistema)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-028",
+      "name": "Intranet",
+      "path": "/intranet",
+      "module": "intranet",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-029",
+      "name": "Administracion",
+      "path": "/intranet/administracion",
+      "module": "administracion",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/administracion.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-030",
+      "name": "Anio escolar",
+      "path": "/intranet/administracion/anio-escolar",
+      "module": "administracion",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/administracion/anio-escolar.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-031",
+      "name": "Apoderados",
+      "path": "/intranet/administracion/apoderados",
+      "module": "administracion",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/administracion/apoderados.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-032",
+      "name": "Escalas",
+      "path": "/intranet/administracion/escalas",
+      "module": "administracion",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/administracion/escalas.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-033",
+      "name": "Roles",
+      "path": "/intranet/administracion/roles",
+      "module": "administracion",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/administracion/roles.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-034",
+      "name": "Usuarios",
+      "path": "/intranet/administracion/usuarios",
+      "module": "administracion",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/administracion/usuarios.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-035",
+      "name": "Analitica",
+      "path": "/intranet/analitica",
+      "module": "analitica",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/analitica.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-036",
+      "name": "Desercion",
+      "path": "/intranet/analitica/desercion",
+      "module": "analitica",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/analitica/desercion.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-037",
+      "name": "360",
+      "path": "/intranet/analitica/estudiante/[id]/360",
+      "module": "analitica",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/analitica/estudiante/[id]/360.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-038",
+      "name": "Impacto ssu",
+      "path": "/intranet/analitica/impacto-ssu",
+      "module": "analitica",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/analitica/impacto-ssu.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-039",
+      "name": "Mapas calor",
+      "path": "/intranet/analitica/mapas-calor",
+      "module": "analitica",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/analitica/mapas-calor.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-040",
+      "name": "Tablero directivo",
+      "path": "/intranet/analitica/tablero-directivo",
+      "module": "analitica",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/analitica/tablero-directivo.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-041",
+      "name": "Asistencia",
+      "path": "/intranet/asistencia",
+      "module": "asistencia",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/asistencia.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-042",
+      "name": "Aula",
+      "path": "/intranet/asistencia/aula",
+      "module": "asistencia",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/asistencia/aula.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-043",
+      "name": "Carnes",
+      "path": "/intranet/asistencia/carnes",
+      "module": "asistencia",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/asistencia/carnes.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-044",
+      "name": "Justificaciones",
+      "path": "/intranet/asistencia/justificaciones",
+      "module": "asistencia",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/asistencia/justificaciones.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-045",
+      "name": "Auditoria",
+      "path": "/intranet/auditoria",
+      "module": "auditoria",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/auditoria.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-046",
+      "name": "Calificaciones",
+      "path": "/intranet/calificaciones",
+      "module": "calificaciones",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/calificaciones.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-047",
+      "name": "Actividades",
+      "path": "/intranet/calificaciones/actividades",
+      "module": "calificaciones",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/calificaciones/actividades.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-048",
+      "name": "Conclusiones",
+      "path": "/intranet/calificaciones/conclusiones",
+      "module": "calificaciones",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/calificaciones/conclusiones.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-049",
+      "name": "Planilla",
+      "path": "/intranet/calificaciones/planilla",
+      "module": "calificaciones",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/calificaciones/planilla.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-050",
+      "name": "Rectificaciones",
+      "path": "/intranet/calificaciones/rectificaciones",
+      "module": "calificaciones",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/calificaciones/rectificaciones.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-051",
+      "name": "Citas",
+      "path": "/intranet/citas",
+      "module": "citas",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/citas.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-052",
+      "name": "Anio escolar",
+      "path": "/intranet/configuracion/anio-escolar",
+      "module": "configuracion",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/configuracion/anio-escolar.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-053",
+      "name": "Escalas",
+      "path": "/intranet/configuracion/escalas",
+      "module": "configuracion",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/configuracion/escalas.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-054",
+      "name": "Jornada",
+      "path": "/intranet/docentes/jornada",
+      "module": "docentes",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/docentes/jornada.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-055",
+      "name": "Libretas",
+      "path": "/intranet/libretas",
+      "module": "libretas",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/libretas.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-056",
+      "name": "Matricula",
+      "path": "/intranet/matricula",
+      "module": "matricula",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/matricula.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-057",
+      "name": "Nominas",
+      "path": "/intranet/matricula/nominas",
+      "module": "matricula",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/matricula/nominas.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-058",
+      "name": "Mis calificaciones",
+      "path": "/intranet/mis-calificaciones",
+      "module": "mis-calificaciones",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/mis-calificaciones.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-059",
+      "name": "Notificaciones",
+      "path": "/intranet/notificaciones",
+      "module": "notificaciones",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/notificaciones.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-060",
+      "name": "Perfil",
+      "path": "/intranet/perfil",
+      "module": "perfil",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/perfil.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-061",
+      "name": "Fichas",
+      "path": "/intranet/practicantes/fichas",
+      "module": "practicantes",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/practicantes/fichas.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-062",
+      "name": "Horas",
+      "path": "/intranet/practicantes/horas",
+      "module": "practicantes",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/practicantes/horas.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-063",
+      "name": "Secretaria",
+      "path": "/intranet/secretaria",
+      "module": "secretaria",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/secretaria.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-064",
+      "name": "Actas",
+      "path": "/intranet/secretaria/actas",
+      "module": "secretaria",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/secretaria/actas.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-065",
+      "name": "Certificados",
+      "path": "/intranet/secretaria/certificados",
+      "module": "secretaria",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/secretaria/certificados.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-066",
+      "name": "Cuadro merito",
+      "path": "/intranet/secretaria/cuadro-merito",
+      "module": "secretaria",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/secretaria/cuadro-merito.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-067",
+      "name": "Libretas",
+      "path": "/intranet/secretaria/libretas",
+      "module": "secretaria",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/secretaria/libretas.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-068",
+      "name": "Mesa partes",
+      "path": "/intranet/secretaria/mesa-partes",
+      "module": "secretaria",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/secretaria/mesa-partes.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-069",
+      "name": "Portal",
+      "path": "/intranet/secretaria/portal",
+      "module": "secretaria",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/secretaria/portal.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-070",
+      "name": "Siagie",
+      "path": "/intranet/secretaria/siagie",
+      "module": "secretaria",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/secretaria/siagie.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-071",
+      "name": "Usuarios",
+      "path": "/intranet/usuarios",
+      "module": "usuarios",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/usuarios.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-072",
+      "name": "Kiosco",
+      "path": "/kiosco",
+      "module": "kiosco",
+      "group": "terminal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /kiosco.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "TerminalFullScreenLayout (Offline-First)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-073",
+      "name": "Mantenimiento",
+      "path": "/mantenimiento",
+      "module": "sistema-errores",
+      "group": "system",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /mantenimiento.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "SystemStateCenteredLayout (Error / Estado del sistema)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-074",
+      "name": "Detalle de noticia (SSR, indexable; 404 real si el slug no existe — SDD-2026-043)",
+      "path": "/noticias/[slug]",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Detalle de noticia (SSR, indexable; 404 real si el slug no existe — SDD-2026-043)",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-075",
+      "name": "Recuperar clave",
+      "path": "/recuperar-clave",
+      "module": "recuperar-clave",
+      "group": "auth",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /recuperar-clave.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "AuthCardLayout (Centrado, sin sidebar)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Formulario validado con feedback de error"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-076",
+      "name": "Restablecer clave",
+      "path": "/restablecer-clave",
+      "module": "restablecer-clave",
+      "group": "auth",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /restablecer-clave.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "AuthCardLayout (Centrado, sin sidebar)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Formulario validado con feedback de error"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-077",
+      "name": "Consulta de trámite de Mesa de Partes. Pública pero noindex + no-referrer (SDD-2026-042)",
+      "path": "/tramites/consulta",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Consulta de trámite de Mesa de Partes. Pública pero noindex + no-referrer (SDD-2026-042)",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-078",
+      "name": "Verificador público de documentos. Pública pero noindex + no-referrer (SDD-2026-042)",
+      "path": "/verificar",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [
+        "RF-60"
+      ],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Verificador público de documentos. Pública pero noindex + no-referrer (SDD-2026-042)",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-079",
+      "name": "Resultado de verificación por token QR. Pública pero noindex + no-referrer (SDD-2026-042)",
+      "path": "/verificar/[token]",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [
+        "RF-60"
+      ],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Resultado de verificación por token QR. Pública pero noindex + no-referrer (SDD-2026-042)",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-080",
+      "name": "Verificación de credencial. Pública pero noindex + no-referrer (SDD-2026-042)",
+      "path": "/verificar/credencial/[codigo]",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [
+        "RF-60"
+      ],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Verificación de credencial. Pública pero noindex + no-referrer (SDD-2026-042)",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-081",
+      "name": "Horarios",
+      "path": "/institucional/horarios",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /institucional/horarios.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-082",
+      "name": "Plana docente",
+      "path": "/institucional/plana-docente",
+      "module": "portal-publico",
+      "group": "public",
+      "rf": [],
+      "cu": [],
+      "roles": [
+        "publico"
+      ],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /institucional/plana-docente.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "LandingShell (Portal Público aislado)",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-083",
+      "name": "Cursos",
+      "path": "/intranet/administracion/cursos",
+      "module": "administracion",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/administracion/cursos.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-084",
+      "name": "Horarios",
+      "path": "/intranet/horarios",
+      "module": "horarios",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /intranet/horarios.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    },
+    {
+      "id": "SCR-085",
+      "name": "Turnstile",
+      "path": "/movil/turnstile",
+      "module": "turnstile",
+      "group": "internal",
+      "rf": [],
+      "cu": [],
+      "roles": [],
+      "status": "SPEC",
+      "dataStage": "FRONTEND_FIRST_STUB",
+      "purpose": "Pantalla para la ruta /movil/turnstile.",
+      "userFlow": [
+        "Usuario accede a la ruta validando sesión/rol si aplica.",
+        "Visualiza información principal o completa el formulario.",
+        "Ejecuta la acción primaria y recibe confirmación o feedback de error."
+      ],
+      "layout": "IntranetShell + EnterpriseSidebar (260/68px) + Vista Fija",
+      "components": [
+        "Header de pantalla + acciones (PrimeReact, shadcn/ui + Radix UI)",
+        "Contenedor principal (Tabla/Cards/Detalle)"
+      ],
+      "fields": [],
+      "states": {
+        "loading": "Skeleton Screen replicando geometría real (/system-state-screens)",
+        "empty": "Empty State con CTA contextual (first-use / no-results)",
+        "error": "Manejo 400/401/403/500 con traceId y acción de recuperación",
+        "responsive": "Móvil <768px: filtros apilados, formularios 1 columna y scroll horizontal en tablas (/responsividad)"
+      },
+      "endpoints": [],
+      "acceptanceCriteria": [
+        "Usa exclusivamente tokens de docs/diseno/design-tokens.json (cero hex hardcoded) con contraste WCAG 2.2 AA.",
+        "Cubre estados Loading, Empty, Error y Success sin pantallas en blanco.",
+        "Funciona en móvil (390px) y escritorio (1440px) sin desbordamiento horizontal."
+      ]
+    }
+  ]
+}

@@ -1,10 +1,10 @@
 {
   "project": "school-management-system",
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-13",
   "schema": {
-    "extractedAt": "2026-11-24T17:50:06.103Z",
+    "extractedAt": "2026-12-13T13:45:00.653Z",
     "tablesCount": 83,
-    "relationsCount": 249,
+    "relationsCount": 263,
     "enumsCount": 9,
     "tables": [
       {
@@ -130,8 +130,13 @@
         "name": "actividades_evaluativas",
         "comment": "",
         "sourceFile": "D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 3 - Calificaciones y Modo Excel/esquema_datos.sql",
-        "rlsEnabled": false,
-        "rlsPolicies": [],
+        "rlsEnabled": true,
+        "rlsPolicies": [
+          "p_actividades_privacidad_select",
+          "p_actividades_privacidad_insert",
+          "p_actividades_privacidad_update",
+          "p_actividades_privacidad_delete"
+        ],
         "columns": [
           {
             "name": "id",
@@ -319,6 +324,14 @@
             ],
             "unique": false,
             "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+          },
+          {
+            "name": "idx_actividades_calendario",
+            "columns": [
+              "seccion_id"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-3-calificaciones-y-modo-excel/esquema-datos.sql"
           }
         ]
       },
@@ -452,6 +465,14 @@
             ],
             "unique": false,
             "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+          },
+          {
+            "name": "idx_alertas_docente",
+            "columns": [
+              "docente_id"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-3-calificaciones-y-modo-excel/esquema-datos.sql"
           }
         ]
       },
@@ -583,8 +604,13 @@
         "name": "apoderados_estudiantes",
         "comment": "",
         "sourceFile": "D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql",
-        "rlsEnabled": false,
-        "rlsPolicies": [],
+        "rlsEnabled": true,
+        "rlsPolicies": [
+          "p_apoderados_est_privacidad_select",
+          "p_apoderados_est_privacidad_insert",
+          "p_apoderados_est_privacidad_update",
+          "p_apoderados_est_privacidad_delete"
+        ],
         "columns": [
           {
             "name": "id",
@@ -696,6 +722,14 @@
             "file": "D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql"
           },
           {
+            "name": "idx_apoderados_est_apoderado_activo",
+            "columns": [
+              "apoderado_id"
+            ],
+            "unique": false,
+            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
             "name": "idx_apoderados_estudiante",
             "columns": [
               "estudiante_id"
@@ -734,6 +768,150 @@
             ],
             "unique": false,
             "file": "database/migrations/20261022010100_s1_nucleo_identidad.sql"
+          },
+          {
+            "name": "idx_apoderados_est_apoderado_activo",
+            "columns": [
+              "apoderado_id"
+            ],
+            "unique": false,
+            "file": "database/migrations/20261127000200_rls_privacidad_docente_indices.sql"
+          },
+          {
+            "name": "idx_apoderados_estudiante",
+            "columns": [
+              "estudiante_id"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql"
+          }
+        ]
+      },
+      {
+        "name": "archivos_media",
+        "comment": "",
+        "sourceFile": "database/d1/migrations/core/0001_esquema.sql",
+        "rlsEnabled": true,
+        "rlsPolicies": [
+          "p_archivos_media_tenant"
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "UUID",
+            "pk": true,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "tenant_id",
+            "type": "UUID",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": "instituciones.id",
+            "comment": ""
+          },
+          {
+            "name": "categoria",
+            "type": "VARCHAR(20)",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "nombre_archivo",
+            "type": "VARCHAR(140)",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "clave_storage",
+            "type": "TEXT",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "url_publica",
+            "type": "TEXT",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "mime_type",
+            "type": "VARCHAR(30)",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "tamano_bytes",
+            "type": "INTEGER",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "texto_alternativo",
+            "type": "VARCHAR(200)",
+            "pk": false,
+            "unique": false,
+            "nullable": true,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMPTZ",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "created_by",
+            "type": "UUID",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": "usuarios.id",
+            "comment": ""
+          }
+        ],
+        "indexes": [
+          {
+            "name": "idx_archivos_media_tenant",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
+            "name": "idx_archivos_media_tenant",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/migrations/20261127000300_horarios_plana_docente_storage.sql"
           }
         ]
       },
@@ -741,8 +919,13 @@
         "name": "asistencias_alumnos",
         "comment": "",
         "sourceFile": "D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql",
-        "rlsEnabled": false,
-        "rlsPolicies": [],
+        "rlsEnabled": true,
+        "rlsPolicies": [
+          "p_asistencias_alumnos_privacidad_select",
+          "p_asistencias_alumnos_privacidad_insert",
+          "p_asistencias_alumnos_privacidad_update",
+          "p_asistencias_alumnos_privacidad_delete"
+        ],
         "columns": [
           {
             "name": "id",
@@ -854,6 +1037,14 @@
             "file": "D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql"
           },
           {
+            "name": "idx_asistencia_est_tenant_fecha_matricula",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
             "name": "idx_asistencias_alumnos_tenant",
             "columns": [
               "tenant_id"
@@ -900,6 +1091,22 @@
             ],
             "unique": false,
             "file": "database/migrations/20261122000300_s1_tenant_rls_tablas_heredadas.sql"
+          },
+          {
+            "name": "idx_asistencia_est_tenant_fecha_matricula",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/migrations/20261127000200_rls_privacidad_docente_indices.sql"
+          },
+          {
+            "name": "idx_asistencias_fecha_estado",
+            "columns": [
+              "fecha"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-2-matricula-y-asistencia/esquema-datos.sql"
           }
         ]
       },
@@ -909,7 +1116,10 @@
         "sourceFile": "database/d1/migrations/core/0001_esquema.sql",
         "rlsEnabled": true,
         "rlsPolicies": [
-          "p_asistencias_docentes_tenant"
+          "p_asistencias_docentes_tenant",
+          "p_asistencias_docentes_privacidad_select",
+          "p_asistencias_docentes_privacidad_insert",
+          "p_asistencias_docentes_privacidad_update"
         ],
         "columns": [
           {
@@ -1434,6 +1644,14 @@
             ],
             "unique": false,
             "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+          },
+          {
+            "name": "idx_practicantes_pendientes",
+            "columns": [
+              "tutor_docente_id"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-2-matricula-y-asistencia/esquema-datos.sql"
           }
         ]
       },
@@ -1682,11 +1900,166 @@
         "indexes": []
       },
       {
+        "name": "bloques_horarios",
+        "comment": "",
+        "sourceFile": "database/d1/migrations/core/0001_esquema.sql",
+        "rlsEnabled": true,
+        "rlsPolicies": [
+          "p_bloques_horarios_tenant",
+          "p_bloques_horarios_privacidad_select",
+          "p_bloques_horarios_privacidad_insert",
+          "p_bloques_horarios_privacidad_update",
+          "p_bloques_horarios_privacidad_delete"
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "UUID",
+            "pk": true,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "tenant_id",
+            "type": "UUID",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": "instituciones.id",
+            "comment": ""
+          },
+          {
+            "name": "nivel",
+            "type": "VARCHAR(10)",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "turno",
+            "type": "VARCHAR(10)",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "numero",
+            "type": "SMALLINT",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "nombre",
+            "type": "VARCHAR(60)",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "tipo",
+            "type": "VARCHAR(15)",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "hora_inicio",
+            "type": "TIME",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "hora_fin",
+            "type": "TIME",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "activo",
+            "type": "BOOLEAN",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMPTZ",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMPTZ",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "created_by",
+            "type": "UUID",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": "usuarios.id",
+            "comment": ""
+          }
+        ],
+        "indexes": [
+          {
+            "name": "idx_bloques_horarios_tenant",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
+            "name": "idx_bloques_horarios_tenant",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/migrations/20261127000300_horarios_plana_docente_storage.sql"
+          }
+        ]
+      },
+      {
         "name": "calificaciones",
         "comment": "",
         "sourceFile": "D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 3 - Calificaciones y Modo Excel/esquema_datos.sql",
-        "rlsEnabled": false,
-        "rlsPolicies": [],
+        "rlsEnabled": true,
+        "rlsPolicies": [
+          "p_calificaciones_privacidad_select",
+          "p_calificaciones_privacidad_insert",
+          "p_calificaciones_privacidad_update",
+          "p_calificaciones_privacidad_delete"
+        ],
         "columns": [
           {
             "name": "publicada",
@@ -1807,6 +2180,14 @@
             "file": "database/d1/migrations/core/0002_indices_triggers.sql"
           },
           {
+            "name": "idx_calificaciones_matricula_eval_pub",
+            "columns": [
+              "matricula_id"
+            ],
+            "unique": false,
+            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
             "name": "idx_calificaciones_tenant",
             "columns": [
               "tenant_id"
@@ -1845,6 +2226,14 @@
             ],
             "unique": false,
             "file": "database/migrations/20261122000300_s1_tenant_rls_tablas_heredadas.sql"
+          },
+          {
+            "name": "idx_calificaciones_matricula_eval_pub",
+            "columns": [
+              "matricula_id"
+            ],
+            "unique": false,
+            "file": "database/migrations/20261127000200_rls_privacidad_docente_indices.sql"
           }
         ]
       },
@@ -1852,8 +2241,13 @@
         "name": "carga_lectiva",
         "comment": "",
         "sourceFile": "database/d1/migrations/core/0001_esquema.sql",
-        "rlsEnabled": false,
-        "rlsPolicies": [],
+        "rlsEnabled": true,
+        "rlsPolicies": [
+          "p_carga_lectiva_privacidad_select",
+          "p_carga_lectiva_privacidad_insert",
+          "p_carga_lectiva_privacidad_update",
+          "p_carga_lectiva_privacidad_delete"
+        ],
         "columns": [
           {
             "name": "id",
@@ -1948,6 +2342,14 @@
         ],
         "indexes": [
           {
+            "name": "idx_asignaciones_docente_seccion",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
             "name": "idx_carga_docente",
             "columns": [
               "tenant_id"
@@ -1994,6 +2396,14 @@
             ],
             "unique": false,
             "file": "database/migrations/20261022010300_s2_nucleo_estructura_academica.sql"
+          },
+          {
+            "name": "idx_asignaciones_docente_seccion",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/migrations/20261127000200_rls_privacidad_docente_indices.sql"
           }
         ]
       },
@@ -2001,8 +2411,13 @@
         "name": "carnes_escolares",
         "comment": "",
         "sourceFile": "D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql",
-        "rlsEnabled": false,
-        "rlsPolicies": [],
+        "rlsEnabled": true,
+        "rlsPolicies": [
+          "p_carnes_escolares_privacidad_select",
+          "p_carnes_escolares_privacidad_insert",
+          "p_carnes_escolares_privacidad_update",
+          "p_carnes_escolares_privacidad_delete"
+        ],
         "columns": [
           {
             "name": "id",
@@ -2126,6 +2541,14 @@
             ],
             "unique": false,
             "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+          },
+          {
+            "name": "idx_carnes_token",
+            "columns": [
+              "codigo_qr_token"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-2-matricula-y-asistencia/esquema-datos.sql"
           }
         ]
       },
@@ -2268,6 +2691,14 @@
             ],
             "unique": true,
             "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+          },
+          {
+            "name": "uq_cita_por_franja",
+            "columns": [
+              "franja_id"
+            ],
+            "unique": true,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-4-analitica-y-dashboards/esquema-datos.sql"
           }
         ]
       },
@@ -2474,8 +2905,13 @@
         "name": "conclusiones_descriptivas",
         "comment": "",
         "sourceFile": "database/d1/migrations/core/0001_esquema.sql",
-        "rlsEnabled": false,
-        "rlsPolicies": [],
+        "rlsEnabled": true,
+        "rlsPolicies": [
+          "p_conclusiones_privacidad_select",
+          "p_conclusiones_privacidad_insert",
+          "p_conclusiones_privacidad_update",
+          "p_conclusiones_privacidad_delete"
+        ],
         "columns": [
           {
             "name": "id",
@@ -2567,6 +3003,22 @@
             ],
             "unique": false,
             "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
+            "name": "idx_conclusiones_matricula_curso_periodo",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
+            "name": "idx_conclusiones_matricula_curso_periodo",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/migrations/20261127000200_rls_privacidad_docente_indices.sql"
           }
         ]
       },
@@ -2825,6 +3277,14 @@
             ],
             "unique": false,
             "file": "database/migrations/20261022010100_s1_nucleo_identidad.sql"
+          },
+          {
+            "name": "idx_consentimientos_usuario",
+            "columns": [
+              "usuario_id"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql"
           }
         ]
       },
@@ -3150,6 +3610,33 @@
             "nullable": false,
             "fk": "usuarios.id",
             "comment": ""
+          },
+          {
+            "name": "grado",
+            "type": "SMALLINT",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "horas_semanales",
+            "type": "INTEGER",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "orden",
+            "type": "INTEGER",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
           }
         ],
         "indexes": [
@@ -3283,8 +3770,13 @@
         "name": "documentos_emitidos",
         "comment": "",
         "sourceFile": "D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql",
-        "rlsEnabled": false,
-        "rlsPolicies": [],
+        "rlsEnabled": true,
+        "rlsPolicies": [
+          "p_documentos_emitidos_privacidad_select",
+          "p_documentos_emitidos_privacidad_insert",
+          "p_documentos_emitidos_privacidad_update",
+          "p_documentos_emitidos_privacidad_delete"
+        ],
         "columns": [
           {
             "name": "id",
@@ -3396,6 +3888,14 @@
             "file": "D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql"
           },
           {
+            "name": "idx_documentos_tenant_estudiante_fecha",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
             "name": "idx_documentos_token",
             "columns": [
               "token_verificacion"
@@ -3418,6 +3918,22 @@
             ],
             "unique": false,
             "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+          },
+          {
+            "name": "idx_documentos_tenant_estudiante_fecha",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/migrations/20261127000200_rls_privacidad_docente_indices.sql"
+          },
+          {
+            "name": "idx_documentos_token",
+            "columns": [
+              "token_verificacion"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-5-secretaria-y-portal-web/esquema-datos.sql"
           }
         ]
       },
@@ -3712,6 +4228,14 @@
             ],
             "unique": false,
             "file": "database/migrations/20261023190000_s1_rbac_y_cola.sql"
+          },
+          {
+            "name": "idx_envios_pendientes",
+            "columns": [
+              "estado"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql"
           }
         ]
       },
@@ -3861,8 +4385,13 @@
         "name": "evaluaciones",
         "comment": "",
         "sourceFile": "database/d1/migrations/core/0001_esquema.sql",
-        "rlsEnabled": false,
-        "rlsPolicies": [],
+        "rlsEnabled": true,
+        "rlsPolicies": [
+          "p_evaluaciones_privacidad_select",
+          "p_evaluaciones_privacidad_insert",
+          "p_evaluaciones_privacidad_update",
+          "p_evaluaciones_privacidad_delete"
+        ],
         "columns": [
           {
             "name": "id",
@@ -3966,12 +4495,28 @@
         ],
         "indexes": [
           {
+            "name": "idx_evaluaciones_seccion_curso_periodo",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
             "name": "idx_evaluaciones_tenant",
             "columns": [
               "tenant_id"
             ],
             "unique": false,
             "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
+            "name": "idx_evaluaciones_seccion_curso_periodo",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/migrations/20261127000200_rls_privacidad_docente_indices.sql"
           }
         ]
       },
@@ -4304,6 +4849,14 @@
             ],
             "unique": false,
             "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+          },
+          {
+            "name": "idx_expedientes_bandeja",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-5-secretaria-y-portal-web/esquema-datos.sql"
           }
         ]
       },
@@ -4554,6 +5107,14 @@
             ],
             "unique": false,
             "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+          },
+          {
+            "name": "idx_siagie_avance",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-5-secretaria-y-portal-web/esquema-datos.sql"
           }
         ]
       },
@@ -4790,6 +5351,14 @@
             ],
             "unique": false,
             "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+          },
+          {
+            "name": "idx_franjas_docente",
+            "columns": [
+              "docente_id"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-4-analitica-y-dashboards/esquema-datos.sql"
           }
         ]
       },
@@ -5031,8 +5600,13 @@
         "name": "grados_secciones",
         "comment": "",
         "sourceFile": "D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql",
-        "rlsEnabled": false,
-        "rlsPolicies": [],
+        "rlsEnabled": true,
+        "rlsPolicies": [
+          "p_grados_secciones_privacidad_select",
+          "p_grados_secciones_privacidad_insert",
+          "p_grados_secciones_privacidad_update",
+          "p_grados_secciones_privacidad_delete"
+        ],
         "columns": [
           {
             "name": "id",
@@ -5159,6 +5733,213 @@
             ],
             "unique": false,
             "file": "database/migrations/20261022010300_s2_nucleo_estructura_academica.sql"
+          }
+        ]
+      },
+      {
+        "name": "horarios_clase",
+        "comment": "",
+        "sourceFile": "database/d1/migrations/core/0001_esquema.sql",
+        "rlsEnabled": true,
+        "rlsPolicies": [
+          "p_horarios_clase_tenant",
+          "p_horarios_clase_privacidad_select",
+          "p_horarios_clase_privacidad_insert",
+          "p_horarios_clase_privacidad_update",
+          "p_horarios_clase_privacidad_delete"
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "UUID",
+            "pk": true,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "tenant_id",
+            "type": "UUID",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": "instituciones.id",
+            "comment": ""
+          },
+          {
+            "name": "anio_lectivo_id",
+            "type": "UUID",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "seccion_id",
+            "type": "UUID",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "curso_id",
+            "type": "UUID",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "docente_id",
+            "type": "UUID",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "dia_semana",
+            "type": "SMALLINT",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "bloque_id",
+            "type": "UUID",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "aula_fisica",
+            "type": "VARCHAR(60)",
+            "pk": false,
+            "unique": false,
+            "nullable": true,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "publicado",
+            "type": "BOOLEAN",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "activo",
+            "type": "BOOLEAN",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMPTZ",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMPTZ",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "created_by",
+            "type": "UUID",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": "usuarios.id",
+            "comment": ""
+          }
+        ],
+        "indexes": [
+          {
+            "name": "idx_horarios_clase_docente",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
+            "name": "idx_horarios_clase_tenant",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
+            "name": "uq_horarios_docente_slot",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": true,
+            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
+            "name": "uq_horarios_seccion_slot",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": true,
+            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
+            "name": "uq_horarios_seccion_slot",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": true,
+            "file": "database/migrations/20261127000300_horarios_plana_docente_storage.sql"
+          },
+          {
+            "name": "uq_horarios_docente_slot",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": true,
+            "file": "database/migrations/20261127000300_horarios_plana_docente_storage.sql"
+          },
+          {
+            "name": "idx_horarios_clase_tenant",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/migrations/20261127000300_horarios_plana_docente_storage.sql"
+          },
+          {
+            "name": "idx_horarios_clase_docente",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/migrations/20261127000300_horarios_plana_docente_storage.sql"
           }
         ]
       },
@@ -5771,10 +6552,10 @@
         "columns": [
           {
             "name": "id",
-            "type": "BIGINT",
+            "type": "BIGSERIAL",
             "pk": true,
             "unique": false,
-            "nullable": true,
+            "nullable": false,
             "fk": null,
             "comment": ""
           },
@@ -5793,7 +6574,7 @@
             "pk": false,
             "unique": false,
             "nullable": true,
-            "fk": null,
+            "fk": "usuarios.id",
             "comment": ""
           },
           {
@@ -5816,7 +6597,7 @@
           },
           {
             "name": "tabla_afectada",
-            "type": "VARCHAR(63)",
+            "type": "VARCHAR(50)",
             "pk": false,
             "unique": false,
             "nullable": true,
@@ -5825,7 +6606,7 @@
           },
           {
             "name": "registro_id",
-            "type": "VARCHAR(64)",
+            "type": "VARCHAR(50)",
             "pk": false,
             "unique": false,
             "nullable": true,
@@ -5834,7 +6615,7 @@
           },
           {
             "name": "ip_origen",
-            "type": "INET",
+            "type": "VARCHAR(45)",
             "pk": false,
             "unique": false,
             "nullable": false,
@@ -5870,8 +6651,8 @@
           },
           {
             "name": "timestamp_utc",
-            "type": "TIMESTAMPTZ",
-            "pk": true,
+            "type": "TIMESTAMP",
+            "pk": false,
             "unique": false,
             "nullable": false,
             "fk": null,
@@ -6081,6 +6862,38 @@
             ],
             "unique": false,
             "file": "database/migrations/20261022010400_s1_nucleo_auditoria.sql"
+          },
+          {
+            "name": "idx_logs_auditoria_tenant_fecha",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/migrations/20261127000200_rls_privacidad_docente_indices.sql"
+          },
+          {
+            "name": "idx_audit_tenant_timestamp",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql"
+          },
+          {
+            "name": "idx_audit_usuario",
+            "columns": [
+              "usuario_id"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql"
+          },
+          {
+            "name": "idx_audit_modulo",
+            "columns": [
+              "modulo"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql"
           }
         ]
       },
@@ -6233,8 +7046,13 @@
         "name": "matriculas",
         "comment": "",
         "sourceFile": "D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql",
-        "rlsEnabled": false,
-        "rlsPolicies": [],
+        "rlsEnabled": true,
+        "rlsPolicies": [
+          "p_matriculas_privacidad_select",
+          "p_matriculas_privacidad_insert",
+          "p_matriculas_privacidad_update",
+          "p_matriculas_privacidad_delete"
+        ],
         "columns": [
           {
             "name": "id",
@@ -6371,6 +7189,14 @@
             "file": "database/d1/migrations/core/0002_indices_triggers.sql"
           },
           {
+            "name": "idx_matriculas_tenant_seccion_estado",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
             "name": "idx_matriculas_seccion",
             "columns": [
               "seccion_id"
@@ -6393,6 +7219,22 @@
             ],
             "unique": false,
             "file": "database/migrations/20261022010300_s2_nucleo_estructura_academica.sql"
+          },
+          {
+            "name": "idx_matriculas_tenant_seccion_estado",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/migrations/20261127000200_rls_privacidad_docente_indices.sql"
+          },
+          {
+            "name": "idx_matriculas_seccion",
+            "columns": [
+              "seccion_id"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-2-matricula-y-asistencia/esquema-datos.sql"
           }
         ]
       },
@@ -6689,6 +7531,14 @@
             ],
             "unique": false,
             "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+          },
+          {
+            "name": "idx_noticias_publicadas",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-5-secretaria-y-portal-web/esquema-datos.sql"
           }
         ]
       },
@@ -6957,6 +7807,14 @@
             ],
             "unique": false,
             "file": "database/migrations/20261103000100_s5_correo_seguridad_obligatorio.sql"
+          },
+          {
+            "name": "idx_notificaciones_no_leidas",
+            "columns": [
+              "usuario_id"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql"
           }
         ]
       },
@@ -7059,6 +7917,147 @@
             ],
             "unique": false,
             "file": "database/migrations/20261103000400_s6_plano_control.sql"
+          }
+        ]
+      },
+      {
+        "name": "perfiles_docentes",
+        "comment": "",
+        "sourceFile": "database/d1/migrations/core/0001_esquema.sql",
+        "rlsEnabled": true,
+        "rlsPolicies": [
+          "p_perfiles_docentes_tenant",
+          "p_perfiles_docentes_privacidad_select",
+          "p_perfiles_docentes_privacidad_insert",
+          "p_perfiles_docentes_privacidad_update",
+          "p_perfiles_docentes_privacidad_delete"
+        ],
+        "columns": [
+          {
+            "name": "id",
+            "type": "UUID",
+            "pk": true,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "tenant_id",
+            "type": "UUID",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": "instituciones.id",
+            "comment": ""
+          },
+          {
+            "name": "usuario_id",
+            "type": "UUID",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "especialidad",
+            "type": "VARCHAR(120)",
+            "pk": false,
+            "unique": false,
+            "nullable": true,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "grado_academico",
+            "type": "VARCHAR(120)",
+            "pk": false,
+            "unique": false,
+            "nullable": true,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "biografia_corta",
+            "type": "VARCHAR(600)",
+            "pk": false,
+            "unique": false,
+            "nullable": true,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "foto_url",
+            "type": "TEXT",
+            "pk": false,
+            "unique": false,
+            "nullable": true,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "visible_en_portal",
+            "type": "BOOLEAN",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "orden_portal",
+            "type": "SMALLINT",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "created_at",
+            "type": "TIMESTAMPTZ",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "updated_at",
+            "type": "TIMESTAMPTZ",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": null,
+            "comment": ""
+          },
+          {
+            "name": "created_by",
+            "type": "UUID",
+            "pk": false,
+            "unique": false,
+            "nullable": false,
+            "fk": "usuarios.id",
+            "comment": ""
+          }
+        ],
+        "indexes": [
+          {
+            "name": "idx_perfiles_docentes_tenant",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+          },
+          {
+            "name": "idx_perfiles_docentes_tenant",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "database/migrations/20261127000300_horarios_plana_docente_storage.sql"
           }
         ]
       },
@@ -8841,8 +9840,13 @@
         "name": "solicitudes_certificado",
         "comment": "",
         "sourceFile": "D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql",
-        "rlsEnabled": false,
-        "rlsPolicies": [],
+        "rlsEnabled": true,
+        "rlsPolicies": [
+          "p_solicitudes_cert_privacidad_select",
+          "p_solicitudes_cert_privacidad_insert",
+          "p_solicitudes_cert_privacidad_update",
+          "p_solicitudes_cert_privacidad_delete"
+        ],
         "columns": [
           {
             "name": "id",
@@ -9030,6 +10034,14 @@
             ],
             "unique": false,
             "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+          },
+          {
+            "name": "idx_certificados_bandeja",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-5-secretaria-y-portal-web/esquema-datos.sql"
           }
         ]
       },
@@ -9858,6 +10870,38 @@
             ],
             "unique": true,
             "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+          },
+          {
+            "name": "idx_usuarios_tenant",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql"
+          },
+          {
+            "name": "idx_usuarios_dni",
+            "columns": [
+              "dni"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql"
+          },
+          {
+            "name": "idx_usuarios_nombres_trgm",
+            "columns": [
+              "(nombres"
+            ],
+            "unique": false,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql"
+          },
+          {
+            "name": "uq_usuarios_codigo_siagie",
+            "columns": [
+              "tenant_id"
+            ],
+            "unique": true,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql"
           }
         ]
       },
@@ -9918,444 +10962,14 @@
             ],
             "unique": true,
             "file": "database/migrations/20261022000000_baseline_consolidado.sql"
-          }
-        ]
-      },
-      {
-        "name": "bloques_horarios",
-        "comment": "Bloques horarios por nivel y turno (SDD-2026-057)",
-        "sourceFile": "database/d1/migrations/core/0001_esquema.sql",
-        "rlsEnabled": true,
-        "rlsPolicies": [
-          "p_bloques_horarios_tenant",
-          "p_bloques_horarios_privacidad_select"
-        ],
-        "columns": [
-          {
-            "name": "id",
-            "type": "UUID",
-            "pk": true,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
           },
           {
-            "name": "tenant_id",
-            "type": "UUID",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": "instituciones.id",
-            "comment": ""
-          },
-          {
-            "name": "nivel",
-            "type": "VARCHAR(10)",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "turno",
-            "type": "VARCHAR(10)",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "numero",
-            "type": "SMALLINT",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "nombre",
-            "type": "VARCHAR(60)",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "tipo",
-            "type": "VARCHAR(15)",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "hora_inicio",
-            "type": "TIME",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "hora_fin",
-            "type": "TIME",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "activo",
-            "type": "BOOLEAN",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          }
-        ],
-        "indexes": [
-          {
-            "name": "idx_bloques_horarios_tenant",
+            "name": "idx_vm_rendimiento_uid",
             "columns": [
-              "tenant_id"
+              "seccion_id"
             ],
-            "unique": false,
-            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
-          }
-        ]
-      },
-      {
-        "name": "horarios_clase",
-        "comment": "Horarios escolares semanales sin cruces (SDD-2026-057)",
-        "sourceFile": "database/d1/migrations/core/0001_esquema.sql",
-        "rlsEnabled": true,
-        "rlsPolicies": [
-          "p_horarios_clase_tenant",
-          "p_horarios_clase_privacidad_select"
-        ],
-        "columns": [
-          {
-            "name": "id",
-            "type": "UUID",
-            "pk": true,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "tenant_id",
-            "type": "UUID",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": "instituciones.id",
-            "comment": ""
-          },
-          {
-            "name": "anio_lectivo_id",
-            "type": "UUID",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": "anios_lectivos.id",
-            "comment": ""
-          },
-          {
-            "name": "seccion_id",
-            "type": "UUID",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": "grados_secciones.id",
-            "comment": ""
-          },
-          {
-            "name": "curso_id",
-            "type": "UUID",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": "cursos.id",
-            "comment": ""
-          },
-          {
-            "name": "docente_id",
-            "type": "UUID",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": "usuarios.id",
-            "comment": ""
-          },
-          {
-            "name": "dia_semana",
-            "type": "SMALLINT",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "bloque_id",
-            "type": "UUID",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": "bloques_horarios.id",
-            "comment": ""
-          },
-          {
-            "name": "aula_fisica",
-            "type": "VARCHAR(60)",
-            "pk": false,
-            "unique": false,
-            "nullable": true,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "publicado",
-            "type": "BOOLEAN",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "activo",
-            "type": "BOOLEAN",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          }
-        ],
-        "indexes": [
-          {
-            "name": "idx_horarios_clase_tenant",
-            "columns": [
-              "tenant_id"
-            ],
-            "unique": false,
-            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
-          }
-        ]
-      },
-      {
-        "name": "perfiles_docentes",
-        "comment": "Perfil institucional público de plana docente (SDD-2026-057)",
-        "sourceFile": "database/d1/migrations/core/0001_esquema.sql",
-        "rlsEnabled": true,
-        "rlsPolicies": [
-          "p_perfiles_docentes_tenant",
-          "p_perfiles_docentes_privacidad_select"
-        ],
-        "columns": [
-          {
-            "name": "id",
-            "type": "UUID",
-            "pk": true,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "tenant_id",
-            "type": "UUID",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": "instituciones.id",
-            "comment": ""
-          },
-          {
-            "name": "usuario_id",
-            "type": "UUID",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": "usuarios.id",
-            "comment": ""
-          },
-          {
-            "name": "especialidad",
-            "type": "VARCHAR(120)",
-            "pk": false,
-            "unique": false,
-            "nullable": true,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "grado_academico",
-            "type": "VARCHAR(120)",
-            "pk": false,
-            "unique": false,
-            "nullable": true,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "biografia_corta",
-            "type": "VARCHAR(600)",
-            "pk": false,
-            "unique": false,
-            "nullable": true,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "foto_url",
-            "type": "TEXT",
-            "pk": false,
-            "unique": false,
-            "nullable": true,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "visible_en_portal",
-            "type": "BOOLEAN",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "orden_portal",
-            "type": "SMALLINT",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          }
-        ],
-        "indexes": [
-          {
-            "name": "idx_perfiles_docentes_tenant",
-            "columns": [
-              "tenant_id"
-            ],
-            "unique": false,
-            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
-          }
-        ]
-      },
-      {
-        "name": "archivos_media",
-        "comment": "Registro de activos de imagen unificados (SDD-2026-057)",
-        "sourceFile": "database/d1/migrations/core/0001_esquema.sql",
-        "rlsEnabled": true,
-        "rlsPolicies": [
-          "p_archivos_media_tenant"
-        ],
-        "columns": [
-          {
-            "name": "id",
-            "type": "UUID",
-            "pk": true,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "tenant_id",
-            "type": "UUID",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": "instituciones.id",
-            "comment": ""
-          },
-          {
-            "name": "categoria",
-            "type": "VARCHAR(20)",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "nombre_archivo",
-            "type": "VARCHAR(140)",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "clave_storage",
-            "type": "TEXT",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "url_publica",
-            "type": "TEXT",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "mime_type",
-            "type": "VARCHAR(30)",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "tamano_bytes",
-            "type": "INTEGER",
-            "pk": false,
-            "unique": false,
-            "nullable": false,
-            "fk": null,
-            "comment": ""
-          },
-          {
-            "name": "texto_alternativo",
-            "type": "VARCHAR(200)",
-            "pk": false,
-            "unique": false,
-            "nullable": true,
-            "fk": null,
-            "comment": ""
-          }
-        ],
-        "indexes": [
-          {
-            "name": "idx_archivos_media_tenant",
-            "columns": [
-              "tenant_id"
-            ],
-            "unique": false,
-            "file": "database/d1/migrations/core/0002_indices_triggers.sql"
+            "unique": true,
+            "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-4-analitica-y-dashboards/esquema-datos.sql"
           }
         ]
       }
@@ -10514,6 +11128,20 @@
         "toTable": "usuarios",
         "toColumn": "id",
         "file": "D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql"
+      },
+      {
+        "fromTable": "archivos_media",
+        "fromColumn": "created_by",
+        "toTable": "usuarios",
+        "toColumn": "id",
+        "file": "database/d1/migrations/core/0001_esquema.sql"
+      },
+      {
+        "fromTable": "archivos_media",
+        "fromColumn": "tenant_id",
+        "toTable": "instituciones",
+        "toColumn": "id",
+        "file": "database/d1/migrations/core/0001_esquema.sql"
       },
       {
         "fromTable": "asistencias_alumnos",
@@ -10681,6 +11309,20 @@
         "fromColumn": "tenant_id, asistencia_id",
         "toTable": "asistencias_alumnos",
         "toColumn": "tenant_id, id",
+        "file": "database/d1/migrations/core/0001_esquema.sql"
+      },
+      {
+        "fromTable": "bloques_horarios",
+        "fromColumn": "created_by",
+        "toTable": "usuarios",
+        "toColumn": "id",
+        "file": "database/d1/migrations/core/0001_esquema.sql"
+      },
+      {
+        "fromTable": "bloques_horarios",
+        "fromColumn": "tenant_id",
+        "toTable": "instituciones",
+        "toColumn": "id",
         "file": "database/d1/migrations/core/0001_esquema.sql"
       },
       {
@@ -11363,6 +12005,55 @@
         "file": "D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql"
       },
       {
+        "fromTable": "horarios_clase",
+        "fromColumn": "created_by",
+        "toTable": "usuarios",
+        "toColumn": "id",
+        "file": "database/d1/migrations/core/0001_esquema.sql"
+      },
+      {
+        "fromTable": "horarios_clase",
+        "fromColumn": "tenant_id",
+        "toTable": "instituciones",
+        "toColumn": "id",
+        "file": "database/d1/migrations/core/0001_esquema.sql"
+      },
+      {
+        "fromTable": "horarios_clase",
+        "fromColumn": "tenant_id, anio_lectivo_id",
+        "toTable": "anios_lectivos",
+        "toColumn": "tenant_id, id",
+        "file": "database/d1/migrations/core/0001_esquema.sql"
+      },
+      {
+        "fromTable": "horarios_clase",
+        "fromColumn": "tenant_id, anio_lectivo_id, seccion_id",
+        "toTable": "grados_secciones",
+        "toColumn": "tenant_id, anio_lectivo_id, id",
+        "file": "database/d1/migrations/core/0001_esquema.sql"
+      },
+      {
+        "fromTable": "horarios_clase",
+        "fromColumn": "tenant_id, bloque_id",
+        "toTable": "bloques_horarios",
+        "toColumn": "tenant_id, id",
+        "file": "database/d1/migrations/core/0001_esquema.sql"
+      },
+      {
+        "fromTable": "horarios_clase",
+        "fromColumn": "tenant_id, curso_id",
+        "toTable": "cursos",
+        "toColumn": "tenant_id, id",
+        "file": "database/d1/migrations/core/0001_esquema.sql"
+      },
+      {
+        "fromTable": "horarios_clase",
+        "fromColumn": "tenant_id, docente_id",
+        "toTable": "usuarios",
+        "toColumn": "tenant_id, id",
+        "file": "database/d1/migrations/core/0001_esquema.sql"
+      },
+      {
         "fromTable": "importaciones_nomina",
         "fromColumn": "anio_lectivo_id",
         "toTable": "anios_lectivos",
@@ -11633,6 +12324,27 @@
         "fromColumn": "tenant_id",
         "toTable": "instituciones",
         "toColumn": "id",
+        "file": "database/d1/migrations/core/0001_esquema.sql"
+      },
+      {
+        "fromTable": "perfiles_docentes",
+        "fromColumn": "created_by",
+        "toTable": "usuarios",
+        "toColumn": "id",
+        "file": "database/d1/migrations/core/0001_esquema.sql"
+      },
+      {
+        "fromTable": "perfiles_docentes",
+        "fromColumn": "tenant_id",
+        "toTable": "instituciones",
+        "toColumn": "id",
+        "file": "database/d1/migrations/core/0001_esquema.sql"
+      },
+      {
+        "fromTable": "perfiles_docentes",
+        "fromColumn": "tenant_id, usuario_id",
+        "toTable": "usuarios",
+        "toColumn": "tenant_id, id",
         "file": "database/d1/migrations/core/0001_esquema.sql"
       },
       {
@@ -12110,18 +12822,11 @@
         "values": [
           "SUPERADMIN",
           "DIRECTIVO",
-          "COORDINADOR_ACADEMICO",
-          "SECRETARIA",
           "DOCENTE",
-          "DOCENTE_CONTRATADO",
-          "TUTOR_AULA",
-          "PRACTICANTE",
-          "AUXILIAR",
           "ESTUDIANTE",
-          "PORTERIA",
-          "APODERADO"
+          "PORTERIA"
         ],
-        "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+        "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql"
       },
       "estado_usuario_enum": {
         "values": [
@@ -12130,14 +12835,14 @@
           "BLOQUEADO",
           "PENDIENTE_CAMBIO_CLAVE"
         ],
-        "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+        "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql"
       },
       "periodo_academico_tipo_enum": {
         "values": [
           "BIMESTRE",
           "TRIMESTRE"
         ],
-        "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+        "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql"
       },
       "estado_matricula_enum": {
         "values": [
@@ -12146,7 +12851,7 @@
           "RETIRADO",
           "TRASLADADO"
         ],
-        "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+        "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-2-matricula-y-asistencia/esquema-datos.sql"
       },
       "estado_asistencia_enum": {
         "values": [
@@ -12156,7 +12861,7 @@
           "FALTA_JUSTIFICADA",
           "FALTA_INJUSTIFICADA"
         ],
-        "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+        "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-2-matricula-y-asistencia/esquema-datos.sql"
       },
       "origen_asistencia_enum": {
         "values": [
@@ -12164,19 +12869,16 @@
           "AULA_DOCENTE",
           "REGULARIZACION_MANUAL"
         ],
-        "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+        "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-2-matricula-y-asistencia/esquema-datos.sql"
       },
       "tipo_documento_escolar_enum": {
         "values": [
           "BOLETA_NOTAS",
           "CERTIFICADO_ESTUDIOS",
           "CONSTANCIA_MATRICULA",
-          "ACTA_OFICIAL",
-          "CARNE_ESCOLAR",
-          "CONSTANCIA_CONDUCTA",
-          "CONSTANCIA_NOTAS"
+          "ACTA_OFICIAL"
         ],
-        "file": "database/migrations/20261022000000_baseline_consolidado.sql"
+        "file": "pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-5-secretaria-y-portal-web/esquema-datos.sql"
       },
       "nivel_logro_cneb_enum": {
         "values": [
@@ -12644,6 +13346,60 @@
           "usuarios.created_by -> usuarios.id",
           "usuarios.tenant_id, baja_por -> usuarios.tenant_id, id",
           "usuarios.tenant_id, persona_id -> personas.tenant_id, id"
+        ],
+        "relationsRemoved": []
+      }
+    },
+    {
+      "id": "DB-0003",
+      "date": "2026-12-13",
+      "reason": "Actualizacion viva del esquema PostgreSQL 16 y Cloudflare D1 (horarios, plana docente, media storage, auditoria v2)",
+      "ref": null,
+      "isDestructive": false,
+      "diff": {
+        "hasChanges": true,
+        "isDestructive": false,
+        "tablesAdded": [],
+        "tablesRemoved": [],
+        "columnsAdded": [
+          "archivos_media.created_at (TIMESTAMPTZ)",
+          "archivos_media.created_by (UUID)",
+          "bloques_horarios.created_at (TIMESTAMPTZ)",
+          "bloques_horarios.updated_at (TIMESTAMPTZ)",
+          "bloques_horarios.created_by (UUID)",
+          "cursos.grado (SMALLINT)",
+          "cursos.horas_semanales (INTEGER)",
+          "cursos.orden (INTEGER)",
+          "horarios_clase.created_at (TIMESTAMPTZ)",
+          "horarios_clase.updated_at (TIMESTAMPTZ)",
+          "horarios_clase.created_by (UUID)",
+          "perfiles_docentes.created_at (TIMESTAMPTZ)",
+          "perfiles_docentes.updated_at (TIMESTAMPTZ)",
+          "perfiles_docentes.created_by (UUID)"
+        ],
+        "columnsRemoved": [],
+        "columnsModified": [
+          "logs_auditoria.id: BIGINT → BIGSERIAL",
+          "logs_auditoria.tabla_afectada: VARCHAR(63) → VARCHAR(50)",
+          "logs_auditoria.registro_id: VARCHAR(64) → VARCHAR(50)",
+          "logs_auditoria.ip_origen: INET → VARCHAR(45)",
+          "logs_auditoria.timestamp_utc: TIMESTAMPTZ → TIMESTAMP"
+        ],
+        "relationsAdded": [
+          "archivos_media.created_by -> usuarios.id",
+          "archivos_media.tenant_id -> instituciones.id",
+          "bloques_horarios.created_by -> usuarios.id",
+          "bloques_horarios.tenant_id -> instituciones.id",
+          "horarios_clase.created_by -> usuarios.id",
+          "horarios_clase.tenant_id -> instituciones.id",
+          "horarios_clase.tenant_id, anio_lectivo_id -> anios_lectivos.tenant_id, id",
+          "horarios_clase.tenant_id, anio_lectivo_id, seccion_id -> grados_secciones.tenant_id, anio_lectivo_id, id",
+          "horarios_clase.tenant_id, bloque_id -> bloques_horarios.tenant_id, id",
+          "horarios_clase.tenant_id, curso_id -> cursos.tenant_id, id",
+          "horarios_clase.tenant_id, docente_id -> usuarios.tenant_id, id",
+          "perfiles_docentes.created_by -> usuarios.id",
+          "perfiles_docentes.tenant_id -> instituciones.id",
+          "perfiles_docentes.tenant_id, usuario_id -> usuarios.tenant_id, id"
         ],
         "relationsRemoved": []
       }

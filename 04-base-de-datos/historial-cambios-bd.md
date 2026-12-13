@@ -2,6 +2,12 @@
 
 Bitácora automática generada por `/db-guardian` (`autopilot bd registrar`). Cada cambio estructural queda registrado con su diff exacto.
 
+## DB-0003 — 2026-12-13 
+- **Motivo:** Actualizacion viva del esquema PostgreSQL 16 y Cloudflare D1 (horarios, plana docente, media storage, auditoria v2)
+- **Columnas agregadas:** `archivos_media.created_at (TIMESTAMPTZ)`, `archivos_media.created_by (UUID)`, `bloques_horarios.created_at (TIMESTAMPTZ)`, `bloques_horarios.updated_at (TIMESTAMPTZ)`, `bloques_horarios.created_by (UUID)`, `cursos.grado (SMALLINT)`, `cursos.horas_semanales (INTEGER)`, `cursos.orden (INTEGER)`, `horarios_clase.created_at (TIMESTAMPTZ)`, `horarios_clase.updated_at (TIMESTAMPTZ)`, `horarios_clase.created_by (UUID)`, `perfiles_docentes.created_at (TIMESTAMPTZ)`, `perfiles_docentes.updated_at (TIMESTAMPTZ)`, `perfiles_docentes.created_by (UUID)`
+- **Columnas modificadas:** `logs_auditoria.id: BIGINT → BIGSERIAL`, `logs_auditoria.tabla_afectada: VARCHAR(63) → VARCHAR(50)`, `logs_auditoria.registro_id: VARCHAR(64) → VARCHAR(50)`, `logs_auditoria.ip_origen: INET → VARCHAR(45)`, `logs_auditoria.timestamp_utc: TIMESTAMPTZ → TIMESTAMP`
+- **Relaciones FK agregadas:** `archivos_media.created_by -> usuarios.id`, `archivos_media.tenant_id -> instituciones.id`, `bloques_horarios.created_by -> usuarios.id`, `bloques_horarios.tenant_id -> instituciones.id`, `horarios_clase.created_by -> usuarios.id`, `horarios_clase.tenant_id -> instituciones.id`, `horarios_clase.tenant_id, anio_lectivo_id -> anios_lectivos.tenant_id, id`, `horarios_clase.tenant_id, anio_lectivo_id, seccion_id -> grados_secciones.tenant_id, anio_lectivo_id, id`, `horarios_clase.tenant_id, bloque_id -> bloques_horarios.tenant_id, id`, `horarios_clase.tenant_id, curso_id -> cursos.tenant_id, id`, `horarios_clase.tenant_id, docente_id -> usuarios.tenant_id, id`, `perfiles_docentes.created_by -> usuarios.id`, `perfiles_docentes.tenant_id -> instituciones.id`, `perfiles_docentes.tenant_id, usuario_id -> usuarios.tenant_id, id`
+
 ## DB-0002 — 2026-11-24 
 - **Motivo:** Esquema Cloudflare D1 (SDD-2026-036: auditoria_pendiente, tablas resumen rs_asistencia_mensual y rs_rendimiento_seccion, prefijo squad3_* y busqueda normalizada nombre_busqueda)
 - **Tablas agregadas:** `auditoria_pendiente`, `logs_auditoria_v2`, `rs_asistencia_mensual`, `rs_rendimiento_seccion`, `squad3_grade_audit_history`, `squad3_gradebooks`

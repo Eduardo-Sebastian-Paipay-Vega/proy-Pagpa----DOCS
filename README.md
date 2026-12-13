@@ -54,15 +54,15 @@
 
 | Dominio | Carpeta | Archivos | Índice |
 |---|---|---:|---|
-| 00 — Gobernanza, Alcance y Reglas Maestras | `00-gobernanza-y-alcance/` | 12 | [`README.md`](00-gobernanza-y-alcance/README.md) |
+| 00 — Gobernanza, Alcance y Reglas Maestras | `00-gobernanza-y-alcance/` | 14 | [`README.md`](00-gobernanza-y-alcance/README.md) |
 | 01 — Fase 1: Antecedentes, Stakeholders y C4 Preliminar | `01-fase1-antecedentes-y-c4/` | 14 | [`README.md`](01-fase1-antecedentes-y-c4/README.md) |
 | 02 — Ingeniería de Requisitos (89 RF, 20 RNF, 89 CU) | `02-ingenieria-requisitos/` | 221 | [`README.md`](02-ingenieria-requisitos/README.md) |
-| 03 — Arquitectura, ADRs y Diseño de Software (SDD) | `03-arquitectura-y-diseno/` | 49 | [`README.md`](03-arquitectura-y-diseno/README.md) |
+| 03 — Arquitectura, ADRs y Diseño de Software (SDD) | `03-arquitectura-y-diseno/` | 56 | [`README.md`](03-arquitectura-y-diseno/README.md) |
 | 04 — Base de Datos, Modelo Canónico y Migraciones | `04-base-de-datos/` | 6 | [`README.md`](04-base-de-datos/README.md) |
 | 05 — Contratos OpenAPI e Integración Web ↔ Móvil | `05-contratos-e-integracion-movil/` | 21 | [`README.md`](05-contratos-e-integracion-movil/README.md) |
-| 06 — Cloud, Despliegue, SaaS y Optimización | `06-cloud-despliegue-y-operaciones/` | 16 | [`README.md`](06-cloud-despliegue-y-operaciones/README.md) |
-| 07 — UI/UX, Tokens de Diseño y Portal Web | `07-ui-ux-y-portal/` | 11 | [`README.md`](07-ui-ux-y-portal/README.md) |
-| 08 — Ejecución de Sprints, Salud y Auditorías | `08-ejecucion-sprints-y-auditorias/` | 36 | [`README.md`](08-ejecucion-sprints-y-auditorias/README.md) |
+| 06 — Cloud, Despliegue, SaaS y Optimización | `06-cloud-despliegue-y-operaciones/` | 25 | [`README.md`](06-cloud-despliegue-y-operaciones/README.md) |
+| 07 — UI/UX, Tokens de Diseño y Portal Web | `07-ui-ux-y-portal/` | 43 | [`README.md`](07-ui-ux-y-portal/README.md) |
+| 08 — Ejecución de Sprints, Salud y Auditorías | `08-ejecucion-sprints-y-auditorias/` | 38 | [`README.md`](08-ejecucion-sprints-y-auditorias/README.md) |
 | 09 — Control Interno de Versiones y Cambios (SDD_VERSIONES) | `09-control-versiones-sdd/` | 322 | [`README.md`](09-control-versiones-sdd/README.md) |
 | 10 — Activos Multimedia y Evidencias Visuales | `10-activos-multimedia-y-evidencias/` | 90 | [`README.md`](10-activos-multimedia-y-evidencias/README.md) |
 

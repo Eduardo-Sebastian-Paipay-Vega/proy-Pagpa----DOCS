@@ -14,6 +14,8 @@ Actas, planes y evidencias de los Sprints 01–08 del Core, reportes de salud de
 | `auditoria-horarios-cursos-media-2026-11-27.md` | [`auditorias-tecnicas/auditoria-horarios-cursos-media-2026-11-27.md`](auditorias-tecnicas/auditoria-horarios-cursos-media-2026-11-27.md) |
 | `auditoria-privacidad-rls-performance-2026-11-27.md` | [`auditorias-tecnicas/auditoria-privacidad-rls-performance-2026-11-27.md`](auditorias-tecnicas/auditoria-privacidad-rls-performance-2026-11-27.md) |
 | `pruebas-auditoria.md` | [`auditorias-tecnicas/pruebas-auditoria.md`](auditorias-tecnicas/pruebas-auditoria.md) |
+| `qa-report-template.md` | [`estrategia-qa/qa-report-template.md`](estrategia-qa/qa-report-template.md) |
+| `qa-strategy.md` | [`estrategia-qa/qa-strategy.md`](estrategia-qa/qa-strategy.md) |
 | `guion-presentacion-16-criterios.md` | [`evaluacion-16-criterios/guion-presentacion-16-criterios.md`](evaluacion-16-criterios/guion-presentacion-16-criterios.md) |
 | `informe-final-16-criterios.md` | [`evaluacion-16-criterios/informe-final-16-criterios.md`](evaluacion-16-criterios/informe-final-16-criterios.md) |
 | `plan-trabajo-16-criterios.md` | [`evaluacion-16-criterios/plan-trabajo-16-criterios.md`](evaluacion-16-criterios/plan-trabajo-16-criterios.md) |

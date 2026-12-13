@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-13T12:45:51Z",
+  "generated_at_utc": "2026-12-13T13:49:04Z",
   "target_repository": "https://github.com/Eduardo-Sebastian-Paipay-Vega/proy-Pagpa----DOCS",
-  "total_files": 798,
+  "total_files": 850,
   "files": [
     {
       "source_repo": "school-management-system",
@@ -47,6 +47,13 @@
     },
     {
       "source_repo": "school-management-system",
+      "source": "PROJECT_PLAYBOOK.md",
+      "dest": "00-gobernanza-y-alcance/project-playbook.md",
+      "size_bytes": 8357,
+      "sha256": "3e797074d9ae93e30f51962398f52f3d4070a4ddbe9697fb9567c079bcb2928d"
+    },
+    {
+      "source_repo": "school-management-system",
       "source": ".agents/skills/sdd-authoring/resources/plantilla_sdd.md",
       "dest": "00-gobernanza-y-alcance/reglas-ingenieria/plantilla-sdd-ieee1016.md",
       "size_bytes": 7157,
@@ -77,8 +84,15 @@
       "source_repo": "school-management-system",
       "source": "docs/REPOSITORIO_CENTRAL_DOCS.md",
       "dest": "00-gobernanza-y-alcance/repositorio-central-docs.md",
-      "size_bytes": 3996,
-      "sha256": "efa55a967f9e46bab14b45291e26e25da3f5a71c20486ce066ac8c15ca6e13ae"
+      "size_bytes": 5855,
+      "sha256": "deb8c6be767dbda3f3ad531f178308be2ada54737fbfb40bd6bcfd8f57869901"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "toolkit.config.json",
+      "dest": "00-gobernanza-y-alcance/toolkit.config.json",
+      "size_bytes": 811,
+      "sha256": "0b90e32f551dd7647763b6975d24932290f939481e573820e2f6a6ad2ec8f53a"
     },
     {
       "source_repo": "school-management-system",
@@ -1839,10 +1853,24 @@
     },
     {
       "source_repo": "school-management-system",
+      "source": "docs/arquitectura/CATALOGO_RUTAS.md",
+      "dest": "03-arquitectura-y-diseno/arquitectura-aplicada/catalogo-rutas.md",
+      "size_bytes": 36757,
+      "sha256": "ac97a516fe57af12fcf8b1085434741a3682736e90757651ed3e5d8e6b4a2c77"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/arquitectura/contexto-proyecto.md",
+      "dest": "03-arquitectura-y-diseno/arquitectura-aplicada/contexto-proyecto.md",
+      "size_bytes": 6576,
+      "sha256": "bc6fdaf02036e32c3537ae437f0f30120ebc4e687fff32d7e01e36b13c77612b"
+    },
+    {
+      "source_repo": "school-management-system",
       "source": "docs/arquitectura/routes-map.json",
       "dest": "03-arquitectura-y-diseno/arquitectura-aplicada/routes-map.json",
-      "size_bytes": 64325,
-      "sha256": "52d6997a43ddc20461474bb4da8205fdc0fe90a3dc899e66c3fa7ee4fe9acd0f"
+      "size_bytes": 70363,
+      "sha256": "1c3515f1b26f838d3d1ce619d1a6e58d455ebbf559dbe4daf3441b283642bbe6"
     },
     {
       "source_repo": "school-management-system",
@@ -1850,6 +1878,34 @@
       "dest": "03-arquitectura-y-diseno/arquitectura-sistema.md",
       "size_bytes": 17749,
       "sha256": "8c4edf9d317a10bfa178938450ed0a5653ed4a85664ba6a95074ebed492c4518"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/backend/BACKEND_ARCHITECTURE.md",
+      "dest": "03-arquitectura-y-diseno/backend-arquitectura/backend-architecture.md",
+      "size_bytes": 1219,
+      "sha256": "36d75ae29a4bc633ae71d557892b076f51dd406b1fb21993ad8ca05e5b7ea770"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/backend/boundaries.json",
+      "dest": "03-arquitectura-y-diseno/backend-arquitectura/boundaries.json",
+      "size_bytes": 251,
+      "sha256": "7215f6a82071970d7b10ee6fbe43286399141f748a31a3fae06244695f5bca7a"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/engineering/adr/ADR-001.md",
+      "dest": "03-arquitectura-y-diseno/engineering-playbook/adr/adr-001.md",
+      "size_bytes": 338,
+      "sha256": "af1bfb1773cd1477b924dcece85c46fb72beea7611f10898315228dd24a95447"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/engineering/baseline.json",
+      "dest": "03-arquitectura-y-diseno/engineering-playbook/baseline.json",
+      "size_bytes": 4180,
+      "sha256": "9439bbdc7103f1e4e94bdaa3973b9dc525e89a8786391f146b2c45058b11a863"
     },
     {
       "source_repo": "school-management-system",
@@ -2021,6 +2077,13 @@
     },
     {
       "source_repo": "school-management-system",
+      "source": "docs/seguridad/APPSEC_BASELINE.md",
+      "dest": "03-arquitectura-y-diseno/seguridad-rbac/appsec-baseline.md",
+      "size_bytes": 891,
+      "sha256": "d7a3f6d12d9d467f07d9b04e3cb7c7711e5330b54a99d12c8e253ac0ab0caa0d"
+    },
+    {
+      "source_repo": "school-management-system",
       "source": "docs/seguridad/matriz_rbac.md",
       "dest": "03-arquitectura-y-diseno/seguridad-rbac/matriz-rbac.md",
       "size_bytes": 1536,
@@ -2079,15 +2142,15 @@
       "source_repo": "school-management-system",
       "source": "docs/bd/db-schema.json",
       "dest": "04-base-de-datos/db-schema.json",
-      "size_bytes": 361520,
-      "sha256": "7f69b3e38792c5200ad3da62d5bb7c1d0092b2d232f3ac631bb55efbf1c9510b"
+      "size_bytes": 387453,
+      "sha256": "456ba511fa71089b2f024ccca0cb552a2f9440b5e3c3f5d2f4c36fd2e8b3e2be"
     },
     {
       "source_repo": "school-management-system",
       "source": "docs/bd/DICCIONARIO_BD.md",
       "dest": "04-base-de-datos/diccionario-bd.md",
-      "size_bytes": 162798,
-      "sha256": "8f7c26291dc044a22f785d2b66c4028bf0b0b4d1441a03555df3c30c27cafe80"
+      "size_bytes": 176233,
+      "sha256": "07e08ea2a552db7f47991ec1d34a4202fd76c7304d8191bc74248fb5ad1a0c33"
     },
     {
       "source_repo": "school-management-system",
@@ -2100,8 +2163,8 @@
       "source_repo": "school-management-system",
       "source": "docs/bd/HISTORIAL_CAMBIOS_BD.md",
       "dest": "04-base-de-datos/historial-cambios-bd.md",
-      "size_bytes": 17948,
-      "sha256": "ffa078d383012de0c65534a38966d9a20f63c4b9ac39d756e9ac6c508edbb252"
+      "size_bytes": 19849,
+      "sha256": "0fed9e1d08bbcf8b9a6c6fc31df452edad0ca81a2d03a1bead5057bded99f61c"
     },
     {
       "source_repo": "school-management-system",
@@ -2308,6 +2371,34 @@
     },
     {
       "source_repo": "school-management-system",
+      "source": "docs/infraestructura/INFRA_AS_IS.md",
+      "dest": "06-cloud-despliegue-y-operaciones/infraestructura-as-is-to-be/infra-as-is.md",
+      "size_bytes": 1759,
+      "sha256": "9c950234446872ab4bcd657dc2a03f600f1460264a4d261f5ac2d7f802d3e471"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/infraestructura/infra-baseline.json",
+      "dest": "06-cloud-despliegue-y-operaciones/infraestructura-as-is-to-be/infra-baseline.json",
+      "size_bytes": 918,
+      "sha256": "e035be49c3ec0b56b62139485da6fedc18245dc981ba575e3698afd58b494eee"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/infraestructura/INFRA_GAP_ROADMAP.md",
+      "dest": "06-cloud-despliegue-y-operaciones/infraestructura-as-is-to-be/infra-gap-roadmap.md",
+      "size_bytes": 1719,
+      "sha256": "3860af9ebded1e3b7a717b193dd266c036dc214375cec449c6db8de21e1946fb"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/infraestructura/INFRA_TO_BE.md",
+      "dest": "06-cloud-despliegue-y-operaciones/infraestructura-as-is-to-be/infra-to-be.md",
+      "size_bytes": 2905,
+      "sha256": "9efa1d3c27318e16be571f5635593452dcf9129dd2fe6f127a3afc667d642a56"
+    },
+    {
+      "source_repo": "school-management-system",
       "source": "docs/optimizacion/baseline.json",
       "dest": "06-cloud-despliegue-y-operaciones/optimizacion-y-seo/baseline.json",
       "size_bytes": 260,
@@ -2322,6 +2413,20 @@
     },
     {
       "source_repo": "school-management-system",
+      "source": "docs/seo/manifest.generated.webmanifest",
+      "dest": "06-cloud-despliegue-y-operaciones/optimizacion-y-seo/manifest-generated.webmanifest",
+      "size_bytes": 436,
+      "sha256": "4db8acf1dbdace116f96b479f877216d8e6c6b4237a75c57db724407038c4515"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/seo/organization.schema.jsonld",
+      "dest": "06-cloud-despliegue-y-operaciones/optimizacion-y-seo/organization-schema.jsonld",
+      "size_bytes": 461,
+      "sha256": "57d6b2152879d038f6bf1761acebd4b77faeb3b62ec1a8e69704aa4deb12f6c4"
+    },
+    {
+      "source_repo": "school-management-system",
       "source": "tests/seo/README.md",
       "dest": "06-cloud-despliegue-y-operaciones/optimizacion-y-seo/pruebas-seo.md",
       "size_bytes": 1588,
@@ -2329,10 +2434,31 @@
     },
     {
       "source_repo": "school-management-system",
+      "source": "docs/seo/robots.generated.txt",
+      "dest": "06-cloud-despliegue-y-operaciones/optimizacion-y-seo/robots-generated.txt",
+      "size_bytes": 135,
+      "sha256": "95ddb3c5f297d66cea5ab971f831eccf54abe981c9d4f909eb32ac820ae71a7d"
+    },
+    {
+      "source_repo": "school-management-system",
       "source": "docs/seo/seo-config.json",
       "dest": "06-cloud-despliegue-y-operaciones/optimizacion-y-seo/seo-config.json",
       "size_bytes": 8350,
       "sha256": "d67c4390a78444176a9abfe4d9e404db68f4de10f35ad0d57bfa47c5e1a12049"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/seo/SEO_REPORT.md",
+      "dest": "06-cloud-despliegue-y-operaciones/optimizacion-y-seo/seo-report.md",
+      "size_bytes": 2745,
+      "sha256": "5745f319a1932da7d700ac9ec9c5716dcd55504639671f25776734b828e0cbcf"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/seo/sitemap.generated.xml",
+      "dest": "06-cloud-despliegue-y-operaciones/optimizacion-y-seo/sitemap-generated.xml",
+      "size_bytes": 858,
+      "sha256": "da6e096e1846ffe8854cc0202149c813b8430ff5dd9d85c90818515bfbcb2e9e"
     },
     {
       "source_repo": "school-management-system",
@@ -2392,6 +2518,237 @@
     },
     {
       "source_repo": "school-management-system",
+      "source": "docs/diseno/design-tokens.generated.css",
+      "dest": "07-ui-ux-y-portal/diseno-y-tokens/design-tokens-generated.css",
+      "size_bytes": 1797,
+      "sha256": "559701f610d9b9b9ad3e38ca84b75c9f34a4bdd98802588f5b0ecf2fd8dfc70c"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/diseno/design-tokens.json",
+      "dest": "07-ui-ux-y-portal/diseno-y-tokens/design-tokens.json",
+      "size_bytes": 1468,
+      "sha256": "6ed9a39bfc2093b2f707e59f2beb45e91830635fd230adf84c0e91b2350b775e"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/diseno/DESIGN_TOKENS.md",
+      "dest": "07-ui-ux-y-portal/diseno-y-tokens/design-tokens.md",
+      "size_bytes": 1305,
+      "sha256": "18e0d5820b407ba3f2d5bca265a1616fc7a84797f769129f3465463d84b80599"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/diseno/TOKENS_DISENO.md",
+      "dest": "07-ui-ux-y-portal/diseno-y-tokens/tokens-diseno.md",
+      "size_bytes": 18697,
+      "sha256": "51a10af46ce7c6d12417303f01a67cb1c81037c43d413a6d9b51296dfad41d50"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/00_INDICE_PANTALLAS.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/00-indice-pantallas.md",
+      "size_bytes": 11176,
+      "sha256": "6f4a31e3a38adc606e9a042a9929b259195d0c4d6e0b01df50dd82a8c80bc159"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/activar-apoderado.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/activar-apoderado.md",
+      "size_bytes": 1935,
+      "sha256": "a60c801325fe6ff87a857426436718bf848cbbc9d71b276f34873ad6b249435d"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/activar-cuenta.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/activar-cuenta.md",
+      "size_bytes": 1920,
+      "sha256": "559547b90d5da25407e7e604be532f30e68f095873c70291326f7f9c499324a3"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/administracion.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/administracion.md",
+      "size_bytes": 12841,
+      "sha256": "3d76de69b46208fd2a139098adcf3c1bebf8cc58a01c3c82f080efaa7a6bca4f"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/analitica.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/analitica.md",
+      "size_bytes": 11022,
+      "sha256": "c00e3a3c1e59a9f9bf33d5f658ff54bc829ed4f62447a99ede0b11c1f2762a68"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/asistencia.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/asistencia.md",
+      "size_bytes": 7356,
+      "sha256": "d7e93febb117ba25fd3645205f041a75bbf12044ada1f1e82cfbb909f956aadc"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/auditoria.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/auditoria.md",
+      "size_bytes": 1950,
+      "sha256": "ffedd71620708ea520dcbf41de3610cbbc71c2f11d8e6473186b14e7307574c3"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/autenticacion.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/autenticacion.md",
+      "size_bytes": 1877,
+      "sha256": "c6cdbf85e6ec2e49c84bbf0b913265ae90ab607e5f2130b0cd59584aca3853df"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/calificaciones.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/calificaciones.md",
+      "size_bytes": 9275,
+      "sha256": "690a500f9e88e810bd477d6720d9ec4211d7aead080517d2d984b44f5db4e20c"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/citas.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/citas.md",
+      "size_bytes": 1930,
+      "sha256": "12eb69394d69d618d5eddfde9733667d86b17b37e4a710f131e298b76a2e7d34"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/configuracion.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/configuracion.md",
+      "size_bytes": 3812,
+      "sha256": "1f106677115de8f9d9eb82272059241490964e4b7abb79840652624eb8f554ce"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/docentes.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/docentes.md",
+      "size_bytes": 1968,
+      "sha256": "4a1d374d994a4f973dd2dc43f643d97025adc332d6f0675717d0d9e8418794f8"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/horarios.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/horarios.md",
+      "size_bytes": 1945,
+      "sha256": "87f1ef89ecd4e71a9048eaa9f56061b51a35e37dde517ae4578d677022e0234d"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/intranet.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/intranet.md",
+      "size_bytes": 1918,
+      "sha256": "6f3080a3147b14e69e191a32213c21db9debb5a5c2f86398698475626bdeb346"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/kiosco.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/kiosco.md",
+      "size_bytes": 1891,
+      "sha256": "8181c06deb1cecd237864d6d07da03a46f25da2c217f939c504830cd9d845e3d"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/libretas.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/libretas.md",
+      "size_bytes": 1945,
+      "sha256": "f529d4be5f8cad3063364ff3a75df33bc5dee6bb37b9e15818a1ef3d4b8f2cf0"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/matricula.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/matricula.md",
+      "size_bytes": 3742,
+      "sha256": "a1bb1f963a43d52a3e070f0b197c2b090bc36734b941b3e8b56a968af435d48f"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/mis-calificaciones.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/mis-calificaciones.md",
+      "size_bytes": 1995,
+      "sha256": "e9352d737898cfe334f6a1b5d1812e474fe1cd3249899bd75b1d5ac8ffe202ec"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/notificaciones.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/notificaciones.md",
+      "size_bytes": 1975,
+      "sha256": "bf157fc0b4bcede03553f49b5c8e36e27a878726e017ac66d7867838b5e71385"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/perfil.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/perfil.md",
+      "size_bytes": 1935,
+      "sha256": "23e083f38638f4c961b895f19466fadad68e699cdbdd504b31d845f61011e7eb"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/portal-publico.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/portal-publico.md",
+      "size_bytes": 34122,
+      "sha256": "11bdb68cd9cab37c1512bdceba5ce029e70f87122280cdd9ca67dfb06e1f5869"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/practicantes.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/practicantes.md",
+      "size_bytes": 3773,
+      "sha256": "cdbe3c6363b1c5ffc6661ea96ce91285e04a7639e2d69f2125787f9e8ca6954e"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/recuperar-clave.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/recuperar-clave.md",
+      "size_bytes": 1925,
+      "sha256": "99d6e0cab455d9425d5a6d72fa15f45715efd15e5f34e1dc8e6b9941d1152c4a"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/restablecer-clave.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/restablecer-clave.md",
+      "size_bytes": 1935,
+      "sha256": "bc6df5c7194364409418a78e2899ca330393ee7144ef9c4ee69c531901228f53"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/secretaria.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/secretaria.md",
+      "size_bytes": 14568,
+      "sha256": "3865317f32dd6879d5f14dde889f77002baa73eb7cff382c38b81de6bfd8615c"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/sistema-errores.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/sistema-errores.md",
+      "size_bytes": 22711,
+      "sha256": "0d54080a98599f58ac3bac48a7025714bf025d48c5d60c867d9d3f5c6cd22bbb"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/turnstile.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/turnstile.md",
+      "size_bytes": 1941,
+      "sha256": "d8f7128e574800cb04ca8b7e7e5469860f5c3972cd420ee3a3fd1063b6f73081"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/modulos/usuarios.md",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/modulos/usuarios.md",
+      "size_bytes": 1945,
+      "sha256": "139c07f8fc10e9b676b9b22284d9e3ae405f983956e8996dd975140bf9ec6141"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/frontend/screens-spec.json",
+      "dest": "07-ui-ux-y-portal/especificacion-pantallas-sdd/screens-spec.json",
+      "size_bytes": 138274,
+      "sha256": "9f44881165faf381658a977423013221921f15495489dc980d470280c71736fe"
+    },
+    {
+      "source_repo": "school-management-system",
       "source": "frontend/README.md",
       "dest": "07-ui-ux-y-portal/guia-frontend.md",
       "size_bytes": 4073,
@@ -2420,13 +2777,6 @@
     },
     {
       "source_repo": "school-management-system",
-      "source": "docs/diseno/TOKENS_DISENO.md",
-      "dest": "07-ui-ux-y-portal/tokens-diseno.md",
-      "size_bytes": 18697,
-      "sha256": "51a10af46ce7c6d12417303f01a67cb1c81037c43d413a6d9b51296dfad41d50"
-    },
-    {
-      "source_repo": "school-management-system",
       "source": "docs/AUDITORIA_FUNCIONAL_LOOP_2026-11-27.md",
       "dest": "08-ejecucion-sprints-y-auditorias/auditorias-tecnicas/auditoria-funcional-loop-2026-11-27.md",
       "size_bytes": 16264,
@@ -2452,6 +2802,20 @@
       "dest": "08-ejecucion-sprints-y-auditorias/auditorias-tecnicas/pruebas-auditoria.md",
       "size_bytes": 649,
       "sha256": "01b0b2e5efb9794724f196299acfd11a406828f3dbf915293ce3fdd658ec5ec8"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/qa/qa-report.template.md",
+      "dest": "08-ejecucion-sprints-y-auditorias/estrategia-qa/qa-report-template.md",
+      "size_bytes": 516,
+      "sha256": "ef0b3d42fa1e0b42c86cc5e6320bd6880042d205b191397f7f6d1ec34debe2c8"
+    },
+    {
+      "source_repo": "school-management-system",
+      "source": "docs/qa/QA_STRATEGY.md",
+      "dest": "08-ejecucion-sprints-y-auditorias/estrategia-qa/qa-strategy.md",
+      "size_bytes": 761,
+      "sha256": "862d4118e25fb988fc20558c489ff8afa001f559f17189af60a385671fadd037"
     },
     {
       "source_repo": "school-management-system",

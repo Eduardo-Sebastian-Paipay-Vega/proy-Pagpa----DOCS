@@ -1,6 +1,6 @@
 {
   "project": "Planteles de Aplicación Guamán Poma de Ayala — UNSCH",
-  "updatedAt": "2026-11-27",
+  "updatedAt": "2026-12-13",
   "sources": {
     "planMaestro": null,
     "landingScope": ".claude/landing-design/scope.json",
@@ -923,6 +923,60 @@
         "publico"
       ],
       "purpose": "Verificación de credencial. Pública pero noindex + no-referrer (SDD-2026-042)",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/institucional/horarios",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/institucional/horarios/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/institucional/plana-docente",
+      "group": "public",
+      "module": "portal-publico",
+      "file": "frontend/app/(landing)/institucional/plana-docente/page.tsx",
+      "rf": [],
+      "roles": [
+        "publico"
+      ],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/administracion/cursos",
+      "group": "internal",
+      "module": "administracion",
+      "file": "frontend/app/(intranet)/intranet/administracion/cursos/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/intranet/horarios",
+      "group": "internal",
+      "module": "horarios",
+      "file": "frontend/app/(intranet)/intranet/horarios/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
+      "status": "IMPLEMENTED"
+    },
+    {
+      "path": "/movil/turnstile",
+      "group": "internal",
+      "module": "turnstile",
+      "file": "frontend/app/movil/turnstile/page.tsx",
+      "rf": [],
+      "roles": [],
+      "purpose": "",
       "status": "IMPLEMENTED"
     }
   ],
@@ -2353,6 +2407,270 @@
     {
       "method": "PUT",
       "path": "/api/v1/users/roles/:id/permissions",
+      "service": "backend",
+      "router": "users",
+      "file": "backend/src/routes/users.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/academics/enrollments/:id/guardian-ficha",
+      "service": "backend",
+      "router": "academics",
+      "file": "backend/src/routes/academics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/academics/enrollments/me",
+      "service": "backend",
+      "router": "academics",
+      "file": "backend/src/routes/academics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/analytics/students/:studentId/360",
+      "service": "backend",
+      "router": "analytics",
+      "file": "backend/src/routes/analytics.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/attendance/:id/request-justification",
+      "service": "backend",
+      "router": "attendance",
+      "file": "backend/src/routes/attendance.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/attendance/teacher-shifts",
+      "service": "backend",
+      "router": "attendance",
+      "file": "backend/src/routes/attendance.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/attendance/teacher-shifts",
+      "service": "backend",
+      "router": "attendance",
+      "file": "backend/src/routes/attendance.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/attendance/teacher-shifts/:id",
+      "service": "backend",
+      "router": "attendance",
+      "file": "backend/src/routes/attendance.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/curriculum/courses/:courseId",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/curriculum/courses/:courseId/competencies/:competencyId",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/curriculum/courses/:courseId/competencies/:competencyId",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/curriculum/teaching-loads/:id",
+      "service": "backend",
+      "router": "curriculum",
+      "file": "backend/src/routes/curriculum.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/schedules/",
+      "service": "backend",
+      "router": "schedules",
+      "file": "backend/src/routes/schedules.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/schedules/",
+      "service": "backend",
+      "router": "schedules",
+      "file": "backend/src/routes/schedules.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/schedules/:id",
+      "service": "backend",
+      "router": "schedules",
+      "file": "backend/src/routes/schedules.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/schedules/:id",
+      "service": "backend",
+      "router": "schedules",
+      "file": "backend/src/routes/schedules.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/schedules/blocks",
+      "service": "backend",
+      "router": "schedules",
+      "file": "backend/src/routes/schedules.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/schedules/blocks",
+      "service": "backend",
+      "router": "schedules",
+      "file": "backend/src/routes/schedules.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/schedules/blocks/:id",
+      "service": "backend",
+      "router": "schedules",
+      "file": "backend/src/routes/schedules.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/schedules/blocks/seed-defaults",
+      "service": "backend",
+      "router": "schedules",
+      "file": "backend/src/routes/schedules.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/schedules/publish",
+      "service": "backend",
+      "router": "schedules",
+      "file": "backend/src/routes/schedules.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/school/sections",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/school/sections",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/school/sections/:id",
+      "service": "backend",
+      "router": "school",
+      "file": "backend/src/routes/school.routes.ts",
+      "auth": "jwt",
+      "permissions": [],
+      "rf": [],
+      "status": "IMPLEMENTED"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/users/:id/teacher-profile",
       "service": "backend",
       "router": "users",
       "file": "backend/src/routes/users.routes.ts",

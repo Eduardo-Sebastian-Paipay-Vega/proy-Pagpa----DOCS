@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "generatedAt": "2026-12-13T13:45:48.361Z",
+  "layers": {
+    "perimeterEdge": {
+      "cloudflareWrangler": true,
+      "cloudflarePagesOrWorkers": true,
+      "nginxOrReverseProxy": false
+    },
+    "containersAndIaC": {
+      "dockerfile": false,
+      "dockerCompose": true,
+      "terraformOrBicep": false,
+      "ciWorkflows": false
+    },
+    "dataAndCache": {
+      "postgresql": true,
+      "redis": false,
+      "objectStorage": false,
+      "queues": false,
+      "kvOrDurableObjects": false
+    },
+    "observabilityAndResilience": {
+      "sentry": false,
+      "opentelemetry": false,
+      "structuredLogger": false,
+      "loadTesting": true
+    }
+  },
+  "missingCritical": [
+    "Caché en memoria (Redis administrado)",
+    "Object Storage (R2 / S3)",
+    "Colas de tareas asíncronas (Queues / BullMQ / Celery)",
+    "Observabilidad (Sentry / Grafana / OTel / Alertas)"
+  ]
+}

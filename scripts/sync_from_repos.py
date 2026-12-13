@@ -10,11 +10,13 @@ hacia:
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import os
 import re
 import shutil
+import subprocess
 import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
@@ -150,6 +152,10 @@ def build_file_maps() -> Tuple[
     # 00 - Gobernanza y alcance
     add_web("README.md", "00-gobernanza-y-alcance/vision-general-sistema.md")
     add_web("AGENTS.md", "00-gobernanza-y-alcance/directivas-agentes-y-squads.md")
+    if (WEB_ROOT / "PROJECT_PLAYBOOK.md").exists():
+        add_web("PROJECT_PLAYBOOK.md", "00-gobernanza-y-alcance/project-playbook.md")
+    if (WEB_ROOT / "toolkit.config.json").exists():
+        add_web("toolkit.config.json", "00-gobernanza-y-alcance/toolkit.config.json")
     add_web("PLAN.md", "00-gobernanza-y-alcance/plan-maestro-core.md")
     add_web("D - Base 1 - 01092026/plan_trabajo.md", "00-gobernanza-y-alcance/plan-trabajo-general.md")
     add_web("D - Base 1 - 01092026/Fase 2/limites_y_alcance_proyecto.md", "00-gobernanza-y-alcance/limites-y-alcance-proyecto.md")
@@ -215,7 +221,21 @@ def build_file_maps() -> Tuple[
         if f.is_file():
             rel = f.relative_to(WEB_ROOT / "docs/architecture")
             web_file_map[f.resolve()] = Path("03-arquitectura-y-diseno/arquitectura-aplicada") / map_squad_rel(rel.parts)
-    add_web("docs/arquitectura/routes-map.json", "03-arquitectura-y-diseno/arquitectura-aplicada/routes-map.json")
+    if (WEB_ROOT / "docs/arquitectura").exists():
+        for f in sorted((WEB_ROOT / "docs/arquitectura").rglob("*")):
+            if f.is_file():
+                rel = f.relative_to(WEB_ROOT / "docs/arquitectura")
+                web_file_map[f.resolve()] = Path("03-arquitectura-y-diseno/arquitectura-aplicada") / map_squad_rel(rel.parts)
+    if (WEB_ROOT / "docs/backend").exists():
+        for f in sorted((WEB_ROOT / "docs/backend").rglob("*")):
+            if f.is_file():
+                rel = f.relative_to(WEB_ROOT / "docs/backend")
+                web_file_map[f.resolve()] = Path("03-arquitectura-y-diseno/backend-arquitectura") / map_squad_rel(rel.parts)
+    if (WEB_ROOT / "docs/engineering").exists():
+        for f in sorted((WEB_ROOT / "docs/engineering").rglob("*")):
+            if f.is_file():
+                rel = f.relative_to(WEB_ROOT / "docs/engineering")
+                web_file_map[f.resolve()] = Path("03-arquitectura-y-diseno/engineering-playbook") / map_squad_rel(rel.parts)
 
     for f in sorted((WEB_ROOT / "docs").glob("F0_*.md")):
         web_file_map[f.resolve()] = Path("03-arquitectura-y-diseno/transicion-f0-f1") / slugify_segment(f.name)
@@ -256,18 +276,29 @@ def build_file_maps() -> Tuple[
         ("docs/saas", "06-cloud-despliegue-y-operaciones/saas-multi-tenant"),
         ("docs/optimizacion", "06-cloud-despliegue-y-operaciones/optimizacion-y-seo"),
         ("docs/seo", "06-cloud-despliegue-y-operaciones/optimizacion-y-seo"),
+        ("docs/infraestructura", "06-cloud-despliegue-y-operaciones/infraestructura-as-is-to-be"),
     ]:
         base = WEB_ROOT / src_sub
-        for f in sorted(base.rglob("*")):
-            if f.is_file():
-                rel = f.relative_to(base)
-                web_file_map[f.resolve()] = Path(dst_sub) / map_squad_rel(rel.parts)
+        if base.exists():
+            for f in sorted(base.rglob("*")):
+                if f.is_file():
+                    rel = f.relative_to(base)
+                    web_file_map[f.resolve()] = Path(dst_sub) / map_squad_rel(rel.parts)
     add_web("tests/seo/README.md", "06-cloud-despliegue-y-operaciones/optimizacion-y-seo/pruebas-seo.md")
 
     # 07 - UI/UX y Portal
     add_web("frontend/README.md", "07-ui-ux-y-portal/guia-frontend.md")
     add_web("frontend/GEMINI.md", "07-ui-ux-y-portal/directivas-ui-frontend.md")
-    add_web("docs/diseno/TOKENS_DISENO.md", "07-ui-ux-y-portal/tokens-diseno.md")
+    if (WEB_ROOT / "docs/diseno").exists():
+        for f in sorted((WEB_ROOT / "docs/diseno").rglob("*")):
+            if f.is_file():
+                rel = f.relative_to(WEB_ROOT / "docs/diseno")
+                web_file_map[f.resolve()] = Path("07-ui-ux-y-portal/diseno-y-tokens") / map_squad_rel(rel.parts)
+    if (WEB_ROOT / "docs/frontend").exists():
+        for f in sorted((WEB_ROOT / "docs/frontend").rglob("*")):
+            if f.is_file():
+                rel = f.relative_to(WEB_ROOT / "docs/frontend")
+                web_file_map[f.resolve()] = Path("07-ui-ux-y-portal/especificacion-pantallas-sdd") / map_squad_rel(rel.parts)
     add_web("docs/design-tokens.json", "07-ui-ux-y-portal/design-tokens.json")
     add_web("docs/MATRIZ_VISIONES_POR_RUTA.md", "07-ui-ux-y-portal/matriz-visiones-por-ruta.md")
     for f in sorted((WEB_ROOT / "docs/planeación").rglob("*")):
@@ -281,12 +312,14 @@ def build_file_maps() -> Tuple[
     for src_sub, dst_sub in [
         ("docs/core", "08-ejecucion-sprints-y-auditorias/sprints-core"),
         ("docs/project-health", "08-ejecucion-sprints-y-auditorias/salud-proyecto"),
+        ("docs/qa", "08-ejecucion-sprints-y-auditorias/estrategia-qa"),
     ]:
         base = WEB_ROOT / src_sub
-        for f in sorted(base.rglob("*")):
-            if f.is_file():
-                rel = f.relative_to(base)
-                web_file_map[f.resolve()] = Path(dst_sub) / map_squad_rel(rel.parts)
+        if base.exists():
+            for f in sorted(base.rglob("*")):
+                if f.is_file():
+                    rel = f.relative_to(base)
+                    web_file_map[f.resolve()] = Path(dst_sub) / map_squad_rel(rel.parts)
     for f in sorted((WEB_ROOT / "docs").glob("AUDITORIA_*.md")):
         web_file_map[f.resolve()] = Path("08-ejecucion-sprints-y-auditorias/auditorias-tecnicas") / slugify_segment(f.name)
     add_web("tests/auditoria/README.md", "08-ejecucion-sprints-y-auditorias/auditorias-tecnicas/pruebas-auditoria.md")
@@ -712,7 +745,39 @@ Este documento relaciona cada dominio estandarizado de **`proy-Pagpa----DOCS`** 
     (DOCS_ROOT / "MAPA_TRAZABILIDAD_REPOSITORIOS.md").write_text(traz, encoding="utf-8")
 
 
+def run_autopilot_docs() -> None:
+    """Regenera la capa de documentación viva mediante Developer Autopilot sin alterar código fuente."""
+    commands = [
+        ["autopilot", "rutas", "extraer", "--merge"],
+        ["autopilot", "rutas", "generar"],
+        ["autopilot", "bd", "generar"],
+        ["autopilot", "tokens", "extraer"],
+        ["autopilot", "tokens", "generar"],
+        ["autopilot", "busqueda", "generar"],
+        ["autopilot", "pantallas", "sincronizar"],
+        ["autopilot", "pantallas", "generar"],
+        ["autopilot", "backend", "iniciar"],
+        ["autopilot", "seguridad", "iniciar"],
+        ["autopilot", "qa", "iniciar"],
+        ["autopilot", "infra", "iniciar"],
+        ["autopilot", "playbook", "iniciar"],
+    ]
+    use_shell = os.name == "nt"
+    for cmd in commands:
+        print(f"▶ Ejecutando: {' '.join(cmd)}")
+        res = subprocess.run(cmd, cwd=WEB_ROOT, shell=use_shell)
+        if res.returncode != 0:
+            print(f"⚠️  Aviso: {' '.join(cmd)} terminó con código {res.returncode}")
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Sincroniza y estandariza la documentación PAGPA hacia pagpa-docs-repo.")
+    parser.add_argument("--autopilot", action="store_true", help="Ejecuta los generadores documentales de Developer Autopilot antes de sincronizar.")
+    args = parser.parse_args()
+
+    if args.autopilot:
+        run_autopilot_docs()
+
     web_file_map, mobile_file_map, web_dir_map, mobile_dir_map = build_file_maps()
     verify_completeness(web_file_map)
 

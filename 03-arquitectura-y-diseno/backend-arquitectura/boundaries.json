@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "forbidDirectDbInControllers": true,
+  "forbidCrossModuleInternals": [
+    "repositories",
+    "repository",
+    "domain",
+    "models"
+  ],
+  "requireHttpTimeout": true,
+  "forbidEmptyCatch": true,
+  "forbidStackLeak": true
+}

@@ -1,6 +1,6 @@
 # Diccionario de Datos y Relaciones ER — school-management-system
 
-Fuente única viva generada automáticamente por `/db-guardian`. Última actualización: **2026-11-24** · Tablas: **79** · Relaciones FK: **249** · Cambios registrados: **2**.
+Fuente única viva generada automáticamente por `/db-guardian`. Última actualización: **2026-12-13** · Tablas: **83** · Relaciones FK: **263** · Cambios registrados: **3**.
 
 ---
 
@@ -74,6 +74,19 @@ erDiagram
         TIMESTAMPTZ updated_at
         TEXT created_by FK
         TIMESTAMPTZ confirmado_en
+    }
+    archivos_media {
+        UUID id PK
+        UUID tenant_id FK
+        VARCHAR_20_ categoria
+        VARCHAR_140_ nombre_archivo
+        TEXT clave_storage
+        TEXT url_publica
+        VARCHAR_30_ mime_type
+        INTEGER tamano_bytes
+        VARCHAR_200_ texto_alternativo
+        TIMESTAMPTZ created_at
+        UUID created_by FK
     }
     asistencias_alumnos {
         UUID id PK
@@ -163,6 +176,21 @@ erDiagram
         VARCHAR_150_ competencia
         nivel_logro_cneb_enum nivel_logro
         TEXT texto_plantilla
+    }
+    bloques_horarios {
+        UUID id PK
+        UUID tenant_id FK
+        VARCHAR_10_ nivel
+        VARCHAR_10_ turno
+        SMALLINT numero
+        VARCHAR_60_ nombre
+        VARCHAR_15_ tipo
+        TIME hora_inicio
+        TIME hora_fin
+        BOOLEAN activo
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+        UUID created_by FK
     }
     calificaciones {
         BOOLEAN publicada
@@ -306,6 +334,9 @@ erDiagram
         TIMESTAMPTZ created_at
         TIMESTAMPTZ updated_at
         UUID created_by FK
+        SMALLINT grado
+        INTEGER horas_semanales
+        INTEGER orden
     }
     dias_no_lectivos {
         UUID id PK
@@ -494,6 +525,22 @@ erDiagram
         TEXT updated_at
         TEXT created_by FK
     }
+    horarios_clase {
+        UUID id PK
+        UUID tenant_id FK
+        UUID anio_lectivo_id
+        UUID seccion_id
+        UUID curso_id
+        UUID docente_id
+        SMALLINT dia_semana
+        UUID bloque_id
+        VARCHAR_60_ aula_fisica
+        BOOLEAN publicado
+        BOOLEAN activo
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+        UUID created_by FK
+    }
     importaciones_nomina {
         UUID id PK
         UUID tenant_id FK
@@ -564,18 +611,18 @@ erDiagram
         fk_invitaciones_estudiante CONSTRAINT FK
     }
     logs_auditoria {
-        BIGINT id PK
+        BIGSERIAL id PK
         UUID tenant_id FK
-        UUID usuario_id
+        UUID usuario_id FK
         VARCHAR_50_ modulo
         VARCHAR_50_ accion
-        VARCHAR_63_ tabla_afectada
-        VARCHAR_64_ registro_id
-        INET ip_origen
+        VARCHAR_50_ tabla_afectada
+        VARCHAR_50_ registro_id
+        VARCHAR_45_ ip_origen
         TEXT user_agent
         JSONB payload_anterior
         JSONB payload_nuevo
-        TIMESTAMPTZ timestamp_utc PK
+        TIMESTAMP timestamp_utc
         UUID request_id
         CHAR_64_ hash_previo
         CHAR_64_ hash_registro
@@ -675,6 +722,20 @@ erDiagram
         varchar_120_ actor_operador
         text motivo
         timestamptz registrado_en
+    }
+    perfiles_docentes {
+        UUID id PK
+        UUID tenant_id FK
+        UUID usuario_id
+        VARCHAR_120_ especialidad
+        VARCHAR_120_ grado_academico
+        VARCHAR_600_ biografia_corta
+        TEXT foto_url
+        BOOLEAN visible_en_portal
+        SMALLINT orden_portal
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+        UUID created_by FK
     }
     periodos_academicos {
         UUID id PK
@@ -984,6 +1045,8 @@ erDiagram
     personas ||--o{ apoderados_estudiantes : "tenant_id, estudiante_id"
     usuarios ||--o{ apoderados_estudiantes : "tenant_id, vinculado_por"
     usuarios ||--o{ apoderados_estudiantes : "vinculado_por"
+    usuarios ||--o{ archivos_media : "created_by"
+    instituciones ||--o{ archivos_media : "tenant_id"
     matriculas ||--o{ asistencias_alumnos : "CONSTRAINT"
     matriculas ||--o{ asistencias_alumnos : "matricula_id"
     instituciones ||--o{ asistencias_alumnos : "tenant_id"
@@ -1008,6 +1071,8 @@ erDiagram
     notificaciones ||--o{ avisos_inasistencia : "notificacion_id"
     instituciones ||--o{ avisos_inasistencia : "tenant_id"
     asistencias_alumnos ||--o{ avisos_inasistencia : "tenant_id, asistencia_id"
+    usuarios ||--o{ bloques_horarios : "created_by"
+    instituciones ||--o{ bloques_horarios : "tenant_id"
     matriculas ||--o{ calificaciones : "CONSTRAINT"
     evaluaciones ||--o{ calificaciones : "evaluacion_id"
     matriculas ||--o{ calificaciones : "matricula_id"
@@ -1105,6 +1170,13 @@ erDiagram
     sedes ||--o{ grados_secciones : "tenant_id, sede_id"
     usuarios ||--o{ grados_secciones : "tenant_id, tutor_id"
     usuarios ||--o{ grados_secciones : "tutor_id"
+    usuarios ||--o{ horarios_clase : "created_by"
+    instituciones ||--o{ horarios_clase : "tenant_id"
+    anios_lectivos ||--o{ horarios_clase : "tenant_id, anio_lectivo_id"
+    grados_secciones ||--o{ horarios_clase : "tenant_id, anio_lectivo_id, seccion_id"
+    bloques_horarios ||--o{ horarios_clase : "tenant_id, bloque_id"
+    cursos ||--o{ horarios_clase : "tenant_id, curso_id"
+    usuarios ||--o{ horarios_clase : "tenant_id, docente_id"
     anios_lectivos ||--o{ importaciones_nomina : "anio_lectivo_id"
     usuarios ||--o{ importaciones_nomina : "importado_por"
     instituciones ||--o{ importaciones_nomina : "tenant_id"
@@ -1144,6 +1216,9 @@ erDiagram
     usuarios ||--o{ notificaciones : "tenant_id, usuario_id"
     usuarios ||--o{ notificaciones : "usuario_id"
     instituciones ||--o{ operaciones_tenant : "tenant_id"
+    usuarios ||--o{ perfiles_docentes : "created_by"
+    instituciones ||--o{ perfiles_docentes : "tenant_id"
+    usuarios ||--o{ perfiles_docentes : "tenant_id, usuario_id"
     anios_lectivos ||--o{ periodos_academicos : "anio_lectivo_id"
     usuarios ||--o{ periodos_academicos : "cerrado_por"
     usuarios ||--o{ periodos_academicos : "created_by"
@@ -1220,58 +1295,62 @@ erDiagram
 | Tabla | Columnas | FKs | Índices | RLS | Archivo fuente | Descripción |
 | :--- | :---: | :---: | :---: | :---: | :--- | :--- |
 | `accesos_credencial` | 10 | 1 | 2 | ✅ | `database/d1/migrations/core/0001_esquema.sql` | — |
-| `actividades_evaluativas` | 17 | 5 | 4 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 3 - Calificaciones y Modo Excel/esquema_datos.sql` | — |
-| `alertas_docentes` | 10 | 4 | 4 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 3 - Calificaciones y Modo Excel/esquema_datos.sql` | — |
+| `actividades_evaluativas` | 17 | 5 | 5 | ✅ | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 3 - Calificaciones y Modo Excel/esquema_datos.sql` | — |
+| `alertas_docentes` | 10 | 4 | 5 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 3 - Calificaciones y Modo Excel/esquema_datos.sql` | — |
 | `anios_lectivos` | 9 | 2 | 4 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
-| `apoderados_estudiantes` | 11 | 5 | 6 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
-| `asistencias_alumnos` | 11 | 2 | 7 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` | — |
+| `apoderados_estudiantes` | 11 | 5 | 9 | ✅ | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
+| `archivos_media` | 11 | 2 | 2 | ✅ | `database/d1/migrations/core/0001_esquema.sql` | — |
+| `asistencias_alumnos` | 11 | 2 | 10 | ✅ | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` | — |
 | `asistencias_docentes` | 18 | 2 | 8 | ✅ | `database/d1/migrations/core/0001_esquema.sql` | — |
 | `asistencias_docentes_contratados` | 6 | 1 | 0 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` | — |
-| `asistencias_practicantes` | 20 | 5 | 5 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` | — |
+| `asistencias_practicantes` | 20 | 5 | 6 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` | — |
 | `auditoria_pendiente` | 7 | 1 | 1 | — | `database/d1/migrations/core/0005_auditoria_pendiente_y_escalas.sql` | — |
 | `avisos_inasistencia` | 8 | 4 | 3 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` | — |
 | `banco_conclusiones_cneb` | 5 | 0 | 0 | — | `database/d1/migrations/core/0001_esquema.sql` | — |
-| `calificaciones` | 12 | 4 | 6 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 3 - Calificaciones y Modo Excel/esquema_datos.sql` | — |
-| `carga_lectiva` | 10 | 2 | 6 | — | `database/d1/migrations/core/0001_esquema.sql` | — |
-| `carnes_escolares` | 9 | 2 | 5 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` | — |
-| `citas_apoderados` | 11 | 5 | 4 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 4 - Analitica y Dashboards/esquema_datos.sql` | — |
+| `bloques_horarios` | 13 | 2 | 2 | ✅ | `database/d1/migrations/core/0001_esquema.sql` | — |
+| `calificaciones` | 12 | 4 | 8 | ✅ | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 3 - Calificaciones y Modo Excel/esquema_datos.sql` | — |
+| `carga_lectiva` | 10 | 2 | 8 | ✅ | `database/d1/migrations/core/0001_esquema.sql` | — |
+| `carnes_escolares` | 9 | 2 | 6 | ✅ | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` | — |
+| `citas_apoderados` | 11 | 5 | 5 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 4 - Analitica y Dashboards/esquema_datos.sql` | — |
 | `competencias` | 9 | 2 | 2 | — | `database/d1/migrations/core/0001_esquema.sql` | — |
 | `comunicados_cartelera` | 9 | 2 | 0 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
-| `conclusiones_descriptivas` | 9 | 3 | 1 | — | `database/d1/migrations/core/0001_esquema.sql` | — |
+| `conclusiones_descriptivas` | 9 | 3 | 3 | ✅ | `database/d1/migrations/core/0001_esquema.sql` | — |
 | `configuracion_institucional` | 10 | 2 | 0 | — | `database/d1/migrations/core/0001_esquema.sql` | — |
-| `consentimientos_datos` | 11 | 3 | 6 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
+| `consentimientos_datos` | 11 | 3 | 7 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
 | `credenciales_institucionales` | 13 | 1 | 4 | ✅ | `database/d1/migrations/core/0001_esquema.sql` | — |
 | `cuadros_merito` | 6 | 3 | 0 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
-| `cursos` | 10 | 2 | 2 | — | `database/d1/migrations/core/0001_esquema.sql` | — |
+| `cursos` | 13 | 2 | 2 | — | `database/d1/migrations/core/0001_esquema.sql` | — |
 | `dias_no_lectivos` | 9 | 2 | 2 | — | `database/d1/migrations/core/0001_esquema.sql` | — |
-| `documentos_emitidos` | 11 | 4 | 4 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
+| `documentos_emitidos` | 11 | 4 | 7 | ✅ | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
 | `enlaces_acceso` | 10 | 2 | 2 | — | `database/d1/migrations/core/0001_esquema.sql` | — |
-| `envios_correo` | 11 | 2 | 8 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
+| `envios_correo` | 11 | 2 | 9 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
 | `escalas_calificacion` | 11 | 2 | 4 | — | `database/d1/migrations/core/0001_esquema.sql` | — |
-| `evaluaciones` | 11 | 4 | 1 | — | `database/d1/migrations/core/0001_esquema.sql` | — |
+| `evaluaciones` | 11 | 4 | 3 | ✅ | `database/d1/migrations/core/0001_esquema.sql` | — |
 | `expedientes_adjuntos` | 7 | 1 | 2 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
 | `expedientes_correlativos` | 3 | 1 | 0 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
-| `expedientes_mesa_partes` | 18 | 2 | 4 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
+| `expedientes_mesa_partes` | 18 | 2 | 5 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
 | `expedientes_movimientos` | 9 | 2 | 2 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
-| `exportaciones_siagie` | 11 | 5 | 4 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
+| `exportaciones_siagie` | 11 | 5 | 5 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
 | `fichas_apoderados_verificados` | 9 | 1 | 4 | ✅ | `database/d1/migrations/core/0001_esquema.sql` | — |
-| `franjas_atencion` | 7 | 2 | 4 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 4 - Analitica y Dashboards/esquema_datos.sql` | — |
+| `franjas_atencion` | 7 | 2 | 5 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 4 - Analitica y Dashboards/esquema_datos.sql` | — |
 | `grade_audit_history` | 9 | 0 | 4 | ✅ | `backend/squad_3_calificaciones/migrations/001_grades.sql` | — |
 | `gradebooks` | 7 | 0 | 4 | ✅ | `backend/squad_3_calificaciones/migrations/001_grades.sql` | — |
-| `grados_secciones` | 12 | 3 | 2 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` | — |
+| `grados_secciones` | 12 | 3 | 2 | ✅ | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` | — |
+| `horarios_clase` | 14 | 2 | 8 | ✅ | `database/d1/migrations/core/0001_esquema.sql` | — |
 | `importaciones_nomina` | 12 | 3 | 0 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` | — |
 | `importaciones_notas` | 13 | 4 | 0 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 3 - Calificaciones y Modo Excel/esquema_datos.sql` | — |
 | `instituciones` | 14 | 0 | 2 | ✅ | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
 | `integraciones_redes` | 10 | 2 | 0 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
 | `invitaciones_apoderado` | 10 | 5 | 0 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
-| `logs_auditoria` | 15 | 1 | 22 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
+| `logs_auditoria` | 15 | 2 | 26 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
 | `logs_auditoria_v2` | 15 | 0 | 0 | — | `database/d1/migrations/audit/0003_logs_auditoria_autoincrement.sql` | — |
-| `matriculas` | 12 | 5 | 6 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` | — |
+| `matriculas` | 12 | 5 | 9 | ✅ | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` | — |
 | `metricas_impacto_ssu` | 6 | 0 | 0 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 4 - Analitica y Dashboards/esquema_datos.sql` | — |
-| `noticias` | 21 | 3 | 4 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
+| `noticias` | 21 | 3 | 5 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
 | `noticias_galeria` | 8 | 2 | 1 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
-| `notificaciones` | 13 | 4 | 6 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
+| `notificaciones` | 13 | 4 | 7 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
 | `operaciones_tenant` | 8 | 1 | 2 | ✅ | `database/d1/migrations/core/0001_esquema.sql` | — |
+| `perfiles_docentes` | 12 | 2 | 2 | ✅ | `database/d1/migrations/core/0001_esquema.sql` | — |
 | `periodos_academicos` | 14 | 3 | 2 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
 | `permisos_core` | 2 | 0 | 0 | — | `database/d1/migrations/core/0001_esquema.sql` | — |
 | `permisos_dinamicos` | 10 | 1 | 0 | ✅ | `database/d1/migrations/core/0001_esquema.sql` | — |
@@ -1289,15 +1368,15 @@ erDiagram
 | `rs_rendimiento_seccion` | 10 | 0 | 0 | — | `database/d1/migrations/core/0001_esquema.sql` | — |
 | `sedes` | 8 | 2 | 2 | — | `database/d1/migrations/core/0001_esquema.sql` | — |
 | `sesiones_usuario` | 13 | 2 | 4 | — | `database/d1/migrations/core/0001_esquema.sql` | — |
-| `solicitudes_certificado` | 17 | 6 | 4 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
+| `solicitudes_certificado` | 17 | 6 | 5 | ✅ | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` | — |
 | `squad3_grade_audit_history` | 9 | 0 | 2 | — | `database/d1/migrations/audit/0001_esquema.sql` | — |
 | `squad3_gradebooks` | 7 | 0 | 2 | — | `database/d1/migrations/core/0001_esquema.sql` | — |
 | `tenant_config_operativa` | 8 | 1 | 0 | ✅ | `database/d1/migrations/core/0001_esquema.sql` | — |
 | `usuario_roles` | 10 | 5 | 4 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
 | `usuario_roles_dinamicos` | 5 | 3 | 0 | ✅ | `database/d1/migrations/core/0001_esquema.sql` | — |
-| `usuarios` | 27 | 4 | 13 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
+| `usuarios` | 27 | 4 | 17 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` | — |
 | `vm_asistencia_mensual` | 0 | 0 | 2 | — | `database/migrations/20261122000100_s2_s5_cierre_brechas.sql` | — |
-| `vm_rendimiento_seccion` | 0 | 0 | 3 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 4 - Analitica y Dashboards/esquema_datos.sql` | — |
+| `vm_rendimiento_seccion` | 0 | 0 | 4 | — | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 4 - Analitica y Dashboards/esquema_datos.sql` | — |
 
 ---
 
@@ -1327,6 +1406,8 @@ erDiagram
 | `apoderados_estudiantes` | `tenant_id, estudiante_id` | `personas` | `tenant_id, id` | `database/d1/migrations/core/0001_esquema.sql` |
 | `apoderados_estudiantes` | `tenant_id, vinculado_por` | `usuarios` | `tenant_id, id` | `database/d1/migrations/core/0001_esquema.sql` |
 | `apoderados_estudiantes` | `vinculado_por` | `usuarios` | `id` | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` |
+| `archivos_media` | `created_by` | `usuarios` | `id` | `database/d1/migrations/core/0001_esquema.sql` |
+| `archivos_media` | `tenant_id` | `instituciones` | `id` | `database/d1/migrations/core/0001_esquema.sql` |
 | `asistencias_alumnos` | `CONSTRAINT` | `matriculas` | `tenant_id, id` | `database/migrations/20261122000300_s1_tenant_rls_tablas_heredadas.sql` |
 | `asistencias_alumnos` | `matricula_id` | `matriculas` | `id` | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` |
 | `asistencias_alumnos` | `tenant_id` | `instituciones` | `id` | `database/d1/migrations/core/0001_esquema.sql` |
@@ -1351,6 +1432,8 @@ erDiagram
 | `avisos_inasistencia` | `notificacion_id` | `notificaciones` | `id` | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` |
 | `avisos_inasistencia` | `tenant_id` | `instituciones` | `id` | `database/d1/migrations/core/0001_esquema.sql` |
 | `avisos_inasistencia` | `tenant_id, asistencia_id` | `asistencias_alumnos` | `tenant_id, id` | `database/d1/migrations/core/0001_esquema.sql` |
+| `bloques_horarios` | `created_by` | `usuarios` | `id` | `database/d1/migrations/core/0001_esquema.sql` |
+| `bloques_horarios` | `tenant_id` | `instituciones` | `id` | `database/d1/migrations/core/0001_esquema.sql` |
 | `calificaciones` | `CONSTRAINT` | `matriculas` | `tenant_id, id` | `database/migrations/20261122000300_s1_tenant_rls_tablas_heredadas.sql` |
 | `calificaciones` | `evaluacion_id` | `evaluaciones` | `id` | `database/d1/migrations/core/0001_esquema.sql` |
 | `calificaciones` | `matricula_id` | `matriculas` | `id` | `database/d1/migrations/core/0001_esquema.sql` |
@@ -1448,6 +1531,13 @@ erDiagram
 | `grados_secciones` | `tenant_id, sede_id` | `sedes` | `tenant_id, id` | `database/d1/migrations/core/0001_esquema.sql` |
 | `grados_secciones` | `tenant_id, tutor_id` | `usuarios` | `tenant_id, id` | `database/d1/migrations/core/0001_esquema.sql` |
 | `grados_secciones` | `tutor_id` | `usuarios` | `id` | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` |
+| `horarios_clase` | `created_by` | `usuarios` | `id` | `database/d1/migrations/core/0001_esquema.sql` |
+| `horarios_clase` | `tenant_id` | `instituciones` | `id` | `database/d1/migrations/core/0001_esquema.sql` |
+| `horarios_clase` | `tenant_id, anio_lectivo_id` | `anios_lectivos` | `tenant_id, id` | `database/d1/migrations/core/0001_esquema.sql` |
+| `horarios_clase` | `tenant_id, anio_lectivo_id, seccion_id` | `grados_secciones` | `tenant_id, anio_lectivo_id, id` | `database/d1/migrations/core/0001_esquema.sql` |
+| `horarios_clase` | `tenant_id, bloque_id` | `bloques_horarios` | `tenant_id, id` | `database/d1/migrations/core/0001_esquema.sql` |
+| `horarios_clase` | `tenant_id, curso_id` | `cursos` | `tenant_id, id` | `database/d1/migrations/core/0001_esquema.sql` |
+| `horarios_clase` | `tenant_id, docente_id` | `usuarios` | `tenant_id, id` | `database/d1/migrations/core/0001_esquema.sql` |
 | `importaciones_nomina` | `anio_lectivo_id` | `anios_lectivos` | `id` | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` |
 | `importaciones_nomina` | `importado_por` | `usuarios` | `id` | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` |
 | `importaciones_nomina` | `tenant_id` | `instituciones` | `id` | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` |
@@ -1487,6 +1577,9 @@ erDiagram
 | `notificaciones` | `tenant_id, usuario_id` | `usuarios` | `tenant_id, id` | `database/d1/migrations/core/0001_esquema.sql` |
 | `notificaciones` | `usuario_id` | `usuarios` | `id` | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` |
 | `operaciones_tenant` | `tenant_id` | `instituciones` | `id` | `database/d1/migrations/core/0001_esquema.sql` |
+| `perfiles_docentes` | `created_by` | `usuarios` | `id` | `database/d1/migrations/core/0001_esquema.sql` |
+| `perfiles_docentes` | `tenant_id` | `instituciones` | `id` | `database/d1/migrations/core/0001_esquema.sql` |
+| `perfiles_docentes` | `tenant_id, usuario_id` | `usuarios` | `tenant_id, id` | `database/d1/migrations/core/0001_esquema.sql` |
 | `periodos_academicos` | `anio_lectivo_id` | `anios_lectivos` | `id` | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` |
 | `periodos_academicos` | `cerrado_por` | `usuarios` | `id` | `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` |
 | `periodos_academicos` | `created_by` | `usuarios` | `id` | `database/d1/migrations/core/0001_esquema.sql` |
@@ -1578,7 +1671,7 @@ erDiagram
 **Índices:** `idx_accesos_credencial_tenant_fecha` (tenant_id) · `idx_accesos_credencial_tenant_fecha` (tenant_id)
 
 ### `actividades_evaluativas`
-- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 3 - Calificaciones y Modo Excel/esquema_datos.sql` · **RLS:** No configurado
+- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 3 - Calificaciones y Modo Excel/esquema_datos.sql` · **RLS:** Activo (p_actividades_privacidad_select, p_actividades_privacidad_insert, p_actividades_privacidad_update, p_actividades_privacidad_delete)
 
 | Columna | Tipo | Restricciones | Relación FK | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
@@ -1600,7 +1693,7 @@ erDiagram
 | `created_at` | `TIMESTAMP` | NULL | — | — |
 | `updated_at` | `TIMESTAMP` | NULL | — | — |
 
-**Índices:** `idx_actividades_calendario` (seccion_id) · `idx_actividades_calendario` (seccion_id) · `idx_actividades_calendario` (seccion_id) · `idx_actividades_calendario` (seccion_id)
+**Índices:** `idx_actividades_calendario` (seccion_id) · `idx_actividades_calendario` (seccion_id) · `idx_actividades_calendario` (seccion_id) · `idx_actividades_calendario` (seccion_id) · `idx_actividades_calendario` (seccion_id)
 
 ### `alertas_docentes`
 - **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 3 - Calificaciones y Modo Excel/esquema_datos.sql` · **RLS:** No configurado
@@ -1618,7 +1711,7 @@ erDiagram
 | `emitida_en` | `TIMESTAMP` | NULL | — | — |
 | `cerrada_en` | `TIMESTAMP` | NULL | — | — |
 
-**Índices:** `idx_alertas_docente` (docente_id) · `idx_alertas_docente` (docente_id) · `idx_alertas_docente` (docente_id) · `idx_alertas_docente` (docente_id)
+**Índices:** `idx_alertas_docente` (docente_id) · `idx_alertas_docente` (docente_id) · `idx_alertas_docente` (docente_id) · `idx_alertas_docente` (docente_id) · `idx_alertas_docente` (docente_id)
 
 ### `anios_lectivos`
 - **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` · **RLS:** No configurado
@@ -1638,7 +1731,7 @@ erDiagram
 **Índices:** `idx_anios_lectivos_tenant` (tenant_id) · `uq_anios_lectivos_activo` (tenant_id, UNIQUE) · `uq_anios_lectivos_activo` (tenant_id, UNIQUE) · `idx_anios_lectivos_tenant` (tenant_id)
 
 ### `apoderados_estudiantes`
-- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` · **RLS:** No configurado
+- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` · **RLS:** Activo (p_apoderados_est_privacidad_select, p_apoderados_est_privacidad_insert, p_apoderados_est_privacidad_update, p_apoderados_est_privacidad_delete)
 
 | Columna | Tipo | Restricciones | Relación FK | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
@@ -1654,10 +1747,29 @@ erDiagram
 | `created_by` | `TEXT` | NOT NULL | `usuarios.id` | — |
 | `confirmado_en` | `TIMESTAMPTZ` | NULL | — | — |
 
-**Índices:** `idx_apoderados_estudiante` (estudiante_id) · `idx_apoderados_estudiante` (estudiante_id) · `idx_apoderados_estudiantes_tenant` (tenant_id) · `idx_apoderados_estudiante` (estudiante_id) · `idx_apoderados_estudiante` (estudiante_id) · `idx_apoderados_estudiantes_tenant` (tenant_id)
+**Índices:** `idx_apoderados_estudiante` (estudiante_id) · `idx_apoderados_est_apoderado_activo` (apoderado_id) · `idx_apoderados_estudiante` (estudiante_id) · `idx_apoderados_estudiantes_tenant` (tenant_id) · `idx_apoderados_estudiante` (estudiante_id) · `idx_apoderados_estudiante` (estudiante_id) · `idx_apoderados_estudiantes_tenant` (tenant_id) · `idx_apoderados_est_apoderado_activo` (apoderado_id) · `idx_apoderados_estudiante` (estudiante_id)
+
+### `archivos_media`
+- **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** Activo (p_archivos_media_tenant)
+
+| Columna | Tipo | Restricciones | Relación FK | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK, NOT NULL | — | — |
+| `tenant_id` | `UUID` | NOT NULL | `instituciones.id` | — |
+| `categoria` | `VARCHAR(20)` | NOT NULL | — | — |
+| `nombre_archivo` | `VARCHAR(140)` | NOT NULL | — | — |
+| `clave_storage` | `TEXT` | NOT NULL | — | — |
+| `url_publica` | `TEXT` | NOT NULL | — | — |
+| `mime_type` | `VARCHAR(30)` | NOT NULL | — | — |
+| `tamano_bytes` | `INTEGER` | NOT NULL | — | — |
+| `texto_alternativo` | `VARCHAR(200)` | NULL | — | — |
+| `created_at` | `TIMESTAMPTZ` | NOT NULL | — | — |
+| `created_by` | `UUID` | NOT NULL | `usuarios.id` | — |
+
+**Índices:** `idx_archivos_media_tenant` (tenant_id) · `idx_archivos_media_tenant` (tenant_id)
 
 ### `asistencias_alumnos`
-- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` · **RLS:** No configurado
+- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` · **RLS:** Activo (p_asistencias_alumnos_privacidad_select, p_asistencias_alumnos_privacidad_insert, p_asistencias_alumnos_privacidad_update, p_asistencias_alumnos_privacidad_delete)
 
 | Columna | Tipo | Restricciones | Relación FK | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
@@ -1673,10 +1785,10 @@ erDiagram
 | `tenant_id` | `UUID` | NULL | — | — |
 | `CONSTRAINT` | `fk_asistencias_alumnos_matricula_tenant` | NULL | `matriculas.tenant_id, id` | — |
 
-**Índices:** `idx_asistencias_fecha_estado` (fecha) · `idx_asistencias_alumnos_tenant` (tenant_id) · `idx_asistencias_alumnos_tenant_fecha` (tenant_id) · `idx_asistencias_fecha` (fecha) · `idx_asistencias_fecha` (fecha) · `idx_asistencias_fecha` (fecha) · `idx_asistencias_alumnos_tenant_fecha` (tenant_id)
+**Índices:** `idx_asistencias_fecha_estado` (fecha) · `idx_asistencia_est_tenant_fecha_matricula` (tenant_id) · `idx_asistencias_alumnos_tenant` (tenant_id) · `idx_asistencias_alumnos_tenant_fecha` (tenant_id) · `idx_asistencias_fecha` (fecha) · `idx_asistencias_fecha` (fecha) · `idx_asistencias_fecha` (fecha) · `idx_asistencias_alumnos_tenant_fecha` (tenant_id) · `idx_asistencia_est_tenant_fecha_matricula` (tenant_id) · `idx_asistencias_fecha_estado` (fecha)
 
 ### `asistencias_docentes`
-- **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** Activo (p_asistencias_docentes_tenant)
+- **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** Activo (p_asistencias_docentes_tenant, p_asistencias_docentes_privacidad_select, p_asistencias_docentes_privacidad_insert, p_asistencias_docentes_privacidad_update)
 
 | Columna | Tipo | Restricciones | Relación FK | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
@@ -1739,7 +1851,7 @@ erDiagram
 | `tenant_id` | `UUID` | NULL | — | — |
 | `CONSTRAINT` | `fk_asistencias_practicantes_practicante_tenant` | NULL | `usuarios.tenant_id, id` | — |
 
-**Índices:** `idx_practicantes_pendientes` (tutor_docente_id) · `idx_asistencias_practicantes_tenant` (tenant_id) · `idx_practicantes_pendientes` (tutor_docente_id) · `idx_practicantes_pendientes` (tutor_docente_id) · `idx_practicantes_pendientes` (tutor_docente_id)
+**Índices:** `idx_practicantes_pendientes` (tutor_docente_id) · `idx_asistencias_practicantes_tenant` (tenant_id) · `idx_practicantes_pendientes` (tutor_docente_id) · `idx_practicantes_pendientes` (tutor_docente_id) · `idx_practicantes_pendientes` (tutor_docente_id) · `idx_practicantes_pendientes` (tutor_docente_id)
 
 ### `auditoria_pendiente`
 - **Fuente:** `database/d1/migrations/core/0005_auditoria_pendiente_y_escalas.sql` · **RLS:** No configurado
@@ -1783,8 +1895,29 @@ erDiagram
 | `nivel_logro` | `nivel_logro_cneb_enum` | NOT NULL | — | — |
 | `texto_plantilla` | `TEXT` | NOT NULL | — | — |
 
+### `bloques_horarios`
+- **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** Activo (p_bloques_horarios_tenant, p_bloques_horarios_privacidad_select, p_bloques_horarios_privacidad_insert, p_bloques_horarios_privacidad_update, p_bloques_horarios_privacidad_delete)
+
+| Columna | Tipo | Restricciones | Relación FK | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK, NOT NULL | — | — |
+| `tenant_id` | `UUID` | NOT NULL | `instituciones.id` | — |
+| `nivel` | `VARCHAR(10)` | NOT NULL | — | — |
+| `turno` | `VARCHAR(10)` | NOT NULL | — | — |
+| `numero` | `SMALLINT` | NOT NULL | — | — |
+| `nombre` | `VARCHAR(60)` | NOT NULL | — | — |
+| `tipo` | `VARCHAR(15)` | NOT NULL | — | — |
+| `hora_inicio` | `TIME` | NOT NULL | — | — |
+| `hora_fin` | `TIME` | NOT NULL | — | — |
+| `activo` | `BOOLEAN` | NOT NULL | — | — |
+| `created_at` | `TIMESTAMPTZ` | NOT NULL | — | — |
+| `updated_at` | `TIMESTAMPTZ` | NOT NULL | — | — |
+| `created_by` | `UUID` | NOT NULL | `usuarios.id` | — |
+
+**Índices:** `idx_bloques_horarios_tenant` (tenant_id) · `idx_bloques_horarios_tenant` (tenant_id)
+
 ### `calificaciones`
-- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 3 - Calificaciones y Modo Excel/esquema_datos.sql` · **RLS:** No configurado
+- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 3 - Calificaciones y Modo Excel/esquema_datos.sql` · **RLS:** Activo (p_calificaciones_privacidad_select, p_calificaciones_privacidad_insert, p_calificaciones_privacidad_update, p_calificaciones_privacidad_delete)
 
 | Columna | Tipo | Restricciones | Relación FK | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
@@ -1801,10 +1934,10 @@ erDiagram
 | `tenant_id` | `UUID` | NULL | — | — |
 | `CONSTRAINT` | `fk_calificaciones_matricula_tenant` | NULL | `matriculas.tenant_id, id` | — |
 
-**Índices:** `idx_calificaciones_evaluacion` (evaluacion_id) · `idx_calificaciones_tenant` (tenant_id) · `idx_calificaciones_tenant_evaluacion` (tenant_id) · `idx_calificaciones_evaluacion` (evaluacion_id) · `idx_calificaciones_evaluacion` (evaluacion_id) · `idx_calificaciones_tenant_evaluacion` (tenant_id)
+**Índices:** `idx_calificaciones_evaluacion` (evaluacion_id) · `idx_calificaciones_matricula_eval_pub` (matricula_id) · `idx_calificaciones_tenant` (tenant_id) · `idx_calificaciones_tenant_evaluacion` (tenant_id) · `idx_calificaciones_evaluacion` (evaluacion_id) · `idx_calificaciones_evaluacion` (evaluacion_id) · `idx_calificaciones_tenant_evaluacion` (tenant_id) · `idx_calificaciones_matricula_eval_pub` (matricula_id)
 
 ### `carga_lectiva`
-- **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** No configurado
+- **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** Activo (p_carga_lectiva_privacidad_select, p_carga_lectiva_privacidad_insert, p_carga_lectiva_privacidad_update, p_carga_lectiva_privacidad_delete)
 
 | Columna | Tipo | Restricciones | Relación FK | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
@@ -1819,10 +1952,10 @@ erDiagram
 | `updated_at` | `TIMESTAMPTZ` | NOT NULL | — | — |
 | `created_by` | `UUID` | NOT NULL | `usuarios.id` | — |
 
-**Índices:** `idx_carga_docente` (tenant_id) · `idx_carga_lectiva_tenant` (tenant_id) · `uq_carga_vigente` (seccion_id, UNIQUE) · `uq_carga_vigente` (seccion_id, UNIQUE) · `idx_carga_docente` (tenant_id) · `idx_carga_lectiva_tenant` (tenant_id)
+**Índices:** `idx_asignaciones_docente_seccion` (tenant_id) · `idx_carga_docente` (tenant_id) · `idx_carga_lectiva_tenant` (tenant_id) · `uq_carga_vigente` (seccion_id, UNIQUE) · `uq_carga_vigente` (seccion_id, UNIQUE) · `idx_carga_docente` (tenant_id) · `idx_carga_lectiva_tenant` (tenant_id) · `idx_asignaciones_docente_seccion` (tenant_id)
 
 ### `carnes_escolares`
-- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` · **RLS:** No configurado
+- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` · **RLS:** Activo (p_carnes_escolares_privacidad_select, p_carnes_escolares_privacidad_insert, p_carnes_escolares_privacidad_update, p_carnes_escolares_privacidad_delete)
 
 | Columna | Tipo | Restricciones | Relación FK | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
@@ -1836,7 +1969,7 @@ erDiagram
 | `revocada_en` | `TEXT` | NULL | — | — |
 | `CONSTRAINT` | `fk_carnes_escolares_estudiante_tenant` | NULL | `personas.tenant_id, id` | — |
 
-**Índices:** `idx_carnes_token` (codigo_qr_token) · `idx_carnes_escolares_tenant` (tenant_id) · `idx_carnes_token` (codigo_qr_token) · `idx_carnes_token` (codigo_qr_token) · `idx_carnes_token` (codigo_qr_token)
+**Índices:** `idx_carnes_token` (codigo_qr_token) · `idx_carnes_escolares_tenant` (tenant_id) · `idx_carnes_token` (codigo_qr_token) · `idx_carnes_token` (codigo_qr_token) · `idx_carnes_token` (codigo_qr_token) · `idx_carnes_token` (codigo_qr_token)
 
 ### `citas_apoderados`
 - **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 4 - Analitica y Dashboards/esquema_datos.sql` · **RLS:** No configurado
@@ -1855,7 +1988,7 @@ erDiagram
 | `created_at` | `TIMESTAMP` | NULL | — | — |
 | `CONSTRAINT` | `fk_citas_estudiante` | NULL | `personas.id` | — |
 
-**Índices:** `uq_cita_por_franja` (franja_id, UNIQUE) · `uq_cita_por_franja` (franja_id, UNIQUE) · `uq_cita_por_franja` (franja_id, UNIQUE) · `uq_cita_por_franja` (franja_id, UNIQUE)
+**Índices:** `uq_cita_por_franja` (franja_id, UNIQUE) · `uq_cita_por_franja` (franja_id, UNIQUE) · `uq_cita_por_franja` (franja_id, UNIQUE) · `uq_cita_por_franja` (franja_id, UNIQUE) · `uq_cita_por_franja` (franja_id, UNIQUE)
 
 ### `competencias`
 - **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** No configurado
@@ -1890,7 +2023,7 @@ erDiagram
 | `archivo_adjunto_url` | `TEXT` | NULL | — | — |
 
 ### `conclusiones_descriptivas`
-- **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** No configurado
+- **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** Activo (p_conclusiones_privacidad_select, p_conclusiones_privacidad_insert, p_conclusiones_privacidad_update, p_conclusiones_privacidad_delete)
 
 | Columna | Tipo | Restricciones | Relación FK | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
@@ -1904,7 +2037,7 @@ erDiagram
 | `tenant_id` | `UUID` | NULL | — | — |
 | `CONSTRAINT` | `fk_conclusiones_descriptivas_matricula_tenant` | NULL | `matriculas.tenant_id, id` | — |
 
-**Índices:** `idx_conclusiones_descriptivas_tenant` (tenant_id)
+**Índices:** `idx_conclusiones_descriptivas_tenant` (tenant_id) · `idx_conclusiones_matricula_curso_periodo` (tenant_id) · `idx_conclusiones_matricula_curso_periodo` (tenant_id)
 
 ### `configuracion_institucional`
 - **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** No configurado
@@ -1939,7 +2072,7 @@ erDiagram
 | `updated_at` | `TEXT` | NOT NULL | — | — |
 | `created_by` | `TEXT` | NOT NULL | `usuarios.id` | — |
 
-**Índices:** `idx_consentimientos_usuario` (usuario_id) · `idx_consentimientos_persona` (persona_id) · `idx_consentimientos_tenant` (tenant_id) · `idx_consentimientos_usuario` (usuario_id) · `idx_consentimientos_usuario` (usuario_id) · `idx_consentimientos_tenant` (tenant_id)
+**Índices:** `idx_consentimientos_usuario` (usuario_id) · `idx_consentimientos_persona` (persona_id) · `idx_consentimientos_tenant` (tenant_id) · `idx_consentimientos_usuario` (usuario_id) · `idx_consentimientos_usuario` (usuario_id) · `idx_consentimientos_tenant` (tenant_id) · `idx_consentimientos_usuario` (usuario_id)
 
 ### `credenciales_institucionales`
 - **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** Activo (p_credenciales_institucionales_tenant)
@@ -1989,6 +2122,9 @@ erDiagram
 | `created_at` | `TIMESTAMPTZ` | NOT NULL | — | — |
 | `updated_at` | `TIMESTAMPTZ` | NOT NULL | — | — |
 | `created_by` | `UUID` | NOT NULL | `usuarios.id` | — |
+| `grado` | `SMALLINT` | NOT NULL | — | — |
+| `horas_semanales` | `INTEGER` | NOT NULL | — | — |
+| `orden` | `INTEGER` | NOT NULL | — | — |
 
 **Índices:** `idx_cursos_tenant` (tenant_id) · `idx_cursos_tenant` (tenant_id)
 
@@ -2010,7 +2146,7 @@ erDiagram
 **Índices:** `idx_dias_no_lectivos_tenant` (tenant_id) · `idx_dias_no_lectivos_tenant` (tenant_id)
 
 ### `documentos_emitidos`
-- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` · **RLS:** No configurado
+- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` · **RLS:** Activo (p_documentos_emitidos_privacidad_select, p_documentos_emitidos_privacidad_insert, p_documentos_emitidos_privacidad_update, p_documentos_emitidos_privacidad_delete)
 
 | Columna | Tipo | Restricciones | Relación FK | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
@@ -2026,7 +2162,7 @@ erDiagram
 | `activo` | `BOOLEAN` | NULL | — | — |
 | `CONSTRAINT` | `fk_documentos_estudiante` | NULL | `personas.id` | — |
 
-**Índices:** `idx_documentos_token` (token_verificacion) · `idx_documentos_token` (token_verificacion) · `idx_documentos_token` (token_verificacion) · `idx_documentos_token` (token_verificacion)
+**Índices:** `idx_documentos_token` (token_verificacion) · `idx_documentos_tenant_estudiante_fecha` (tenant_id) · `idx_documentos_token` (token_verificacion) · `idx_documentos_token` (token_verificacion) · `idx_documentos_token` (token_verificacion) · `idx_documentos_tenant_estudiante_fecha` (tenant_id) · `idx_documentos_token` (token_verificacion)
 
 ### `enlaces_acceso`
 - **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** No configurado
@@ -2063,7 +2199,7 @@ erDiagram
 | `created_by` | `TEXT` | NOT NULL | `usuarios.id` | — |
 | `proximo_intento_en` | `timestamptz` | NOT NULL | — | — |
 
-**Índices:** `idx_envios_pendientes` (estado) · `idx_envios_pendientes` (estado) · `idx_envios_reintento` (proximo_intento_en) · `idx_envios_tenant` (tenant_id) · `idx_envios_pendientes` (estado) · `idx_envios_pendientes` (estado) · `idx_envios_tenant` (tenant_id) · `idx_envios_reintento` (proximo_intento_en)
+**Índices:** `idx_envios_pendientes` (estado) · `idx_envios_pendientes` (estado) · `idx_envios_reintento` (proximo_intento_en) · `idx_envios_tenant` (tenant_id) · `idx_envios_pendientes` (estado) · `idx_envios_pendientes` (estado) · `idx_envios_tenant` (tenant_id) · `idx_envios_reintento` (proximo_intento_en) · `idx_envios_pendientes` (estado)
 
 ### `escalas_calificacion`
 - **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** No configurado
@@ -2085,7 +2221,7 @@ erDiagram
 **Índices:** `idx_escalas_calificacion_tenant` (tenant_id) · `uq_escalas_vigente` (tenant_id, UNIQUE) · `uq_escalas_vigente` (tenant_id, UNIQUE) · `idx_escalas_calificacion_tenant` (tenant_id)
 
 ### `evaluaciones`
-- **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** No configurado
+- **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** Activo (p_evaluaciones_privacidad_select, p_evaluaciones_privacidad_insert, p_evaluaciones_privacidad_update, p_evaluaciones_privacidad_delete)
 
 | Columna | Tipo | Restricciones | Relación FK | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
@@ -2101,7 +2237,7 @@ erDiagram
 | `tenant_id` | `UUID` | NULL | — | — |
 | `CONSTRAINT` | `fk_evaluaciones_seccion_tenant` | NULL | `grados_secciones.tenant_id, id` | — |
 
-**Índices:** `idx_evaluaciones_tenant` (tenant_id)
+**Índices:** `idx_evaluaciones_seccion_curso_periodo` (tenant_id) · `idx_evaluaciones_tenant` (tenant_id) · `idx_evaluaciones_seccion_curso_periodo` (tenant_id)
 
 ### `expedientes_adjuntos`
 - **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` · **RLS:** No configurado
@@ -2151,7 +2287,7 @@ erDiagram
 | `respondido_en` | `TIMESTAMP` | NULL | — | — |
 | `created_at` | `TIMESTAMP` | NULL | — | — |
 
-**Índices:** `idx_expedientes_bandeja` (tenant_id) · `idx_expedientes_bandeja` (tenant_id) · `idx_expedientes_bandeja` (tenant_id) · `idx_expedientes_bandeja` (tenant_id)
+**Índices:** `idx_expedientes_bandeja` (tenant_id) · `idx_expedientes_bandeja` (tenant_id) · `idx_expedientes_bandeja` (tenant_id) · `idx_expedientes_bandeja` (tenant_id) · `idx_expedientes_bandeja` (tenant_id)
 
 ### `expedientes_movimientos`
 - **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` · **RLS:** No configurado
@@ -2187,7 +2323,7 @@ erDiagram
 | `cargada_por` | `UUID` | NULL | `usuarios.id` | — |
 | `cargada_en` | `TIMESTAMP` | NULL | — | — |
 
-**Índices:** `idx_siagie_avance` (tenant_id) · `idx_siagie_avance` (tenant_id) · `idx_siagie_avance` (tenant_id) · `idx_siagie_avance` (tenant_id)
+**Índices:** `idx_siagie_avance` (tenant_id) · `idx_siagie_avance` (tenant_id) · `idx_siagie_avance` (tenant_id) · `idx_siagie_avance` (tenant_id) · `idx_siagie_avance` (tenant_id)
 
 ### `fichas_apoderados_verificados`
 - **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** Activo (p_fichas_apoderados_verificados_tenant)
@@ -2219,7 +2355,7 @@ erDiagram
 | `modalidad` | `VARCHAR(12)` | NOT NULL | — | — |
 | `lugar_o_enlace` | `TEXT` | NULL | — | — |
 
-**Índices:** `idx_franjas_docente` (docente_id) · `idx_franjas_docente` (docente_id) · `idx_franjas_docente` (docente_id) · `idx_franjas_docente` (docente_id)
+**Índices:** `idx_franjas_docente` (docente_id) · `idx_franjas_docente` (docente_id) · `idx_franjas_docente` (docente_id) · `idx_franjas_docente` (docente_id) · `idx_franjas_docente` (docente_id)
 
 ### `grade_audit_history`
 - **Fuente:** `backend/squad_3_calificaciones/migrations/001_grades.sql` · **RLS:** Activo (grade_history_tenant)
@@ -2254,7 +2390,7 @@ erDiagram
 **Índices:** `idx_gradebooks_tenant` (tenant_id) · `uq_gradebooks_scope` (tenant_id, UNIQUE) · `idx_gradebooks_tenant` (tenant_id) · `uq_gradebooks_scope` (tenant_id, UNIQUE)
 
 ### `grados_secciones`
-- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` · **RLS:** No configurado
+- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` · **RLS:** Activo (p_grados_secciones_privacidad_select, p_grados_secciones_privacidad_insert, p_grados_secciones_privacidad_update, p_grados_secciones_privacidad_delete)
 
 | Columna | Tipo | Restricciones | Relación FK | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
@@ -2272,6 +2408,28 @@ erDiagram
 | `created_by` | `TEXT` | NOT NULL | `usuarios.id` | — |
 
 **Índices:** `idx_grados_secciones_tenant` (tenant_id) · `idx_grados_secciones_tenant` (tenant_id)
+
+### `horarios_clase`
+- **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** Activo (p_horarios_clase_tenant, p_horarios_clase_privacidad_select, p_horarios_clase_privacidad_insert, p_horarios_clase_privacidad_update, p_horarios_clase_privacidad_delete)
+
+| Columna | Tipo | Restricciones | Relación FK | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK, NOT NULL | — | — |
+| `tenant_id` | `UUID` | NOT NULL | `instituciones.id` | — |
+| `anio_lectivo_id` | `UUID` | NOT NULL | — | — |
+| `seccion_id` | `UUID` | NOT NULL | — | — |
+| `curso_id` | `UUID` | NOT NULL | — | — |
+| `docente_id` | `UUID` | NOT NULL | — | — |
+| `dia_semana` | `SMALLINT` | NOT NULL | — | — |
+| `bloque_id` | `UUID` | NOT NULL | — | — |
+| `aula_fisica` | `VARCHAR(60)` | NULL | — | — |
+| `publicado` | `BOOLEAN` | NOT NULL | — | — |
+| `activo` | `BOOLEAN` | NOT NULL | — | — |
+| `created_at` | `TIMESTAMPTZ` | NOT NULL | — | — |
+| `updated_at` | `TIMESTAMPTZ` | NOT NULL | — | — |
+| `created_by` | `UUID` | NOT NULL | `usuarios.id` | — |
+
+**Índices:** `idx_horarios_clase_docente` (tenant_id) · `idx_horarios_clase_tenant` (tenant_id) · `uq_horarios_docente_slot` (tenant_id, UNIQUE) · `uq_horarios_seccion_slot` (tenant_id, UNIQUE) · `uq_horarios_seccion_slot` (tenant_id, UNIQUE) · `uq_horarios_docente_slot` (tenant_id, UNIQUE) · `idx_horarios_clase_tenant` (tenant_id) · `idx_horarios_clase_docente` (tenant_id)
 
 ### `importaciones_nomina`
 - **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` · **RLS:** No configurado
@@ -2369,23 +2527,23 @@ erDiagram
 
 | Columna | Tipo | Restricciones | Relación FK | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
-| `id` | `BIGINT` | PK, NULL | — | — |
+| `id` | `BIGSERIAL` | PK, NOT NULL | — | — |
 | `tenant_id` | `UUID` | NOT NULL | `instituciones.id` | — |
-| `usuario_id` | `UUID` | NULL | — | — |
+| `usuario_id` | `UUID` | NULL | `usuarios.id` | — |
 | `modulo` | `VARCHAR(50)` | NOT NULL | — | — |
 | `accion` | `VARCHAR(50)` | NOT NULL | — | — |
-| `tabla_afectada` | `VARCHAR(63)` | NULL | — | — |
-| `registro_id` | `VARCHAR(64)` | NULL | — | — |
-| `ip_origen` | `INET` | NOT NULL | — | — |
+| `tabla_afectada` | `VARCHAR(50)` | NULL | — | — |
+| `registro_id` | `VARCHAR(50)` | NULL | — | — |
+| `ip_origen` | `VARCHAR(45)` | NOT NULL | — | — |
 | `user_agent` | `TEXT` | NULL | — | — |
 | `payload_anterior` | `JSONB` | NULL | — | — |
 | `payload_nuevo` | `JSONB` | NULL | — | — |
-| `timestamp_utc` | `TIMESTAMPTZ` | PK, NOT NULL | — | — |
+| `timestamp_utc` | `TIMESTAMP` | NOT NULL | — | — |
 | `request_id` | `UUID` | NULL | — | — |
 | `hash_previo` | `CHAR(64)` | NULL | — | — |
 | `hash_registro` | `CHAR(64)` | NOT NULL | — | — |
 
-**Índices:** `idx_audit_tenant_timestamp` (tenant_id) · `idx_audit_usuario` (usuario_id) · `idx_audit_modulo` (modulo) · `idx_logs_auditoria_modulo` (tenant_id) · `idx_logs_auditoria_tenant_fecha` (tenant_id) · `idx_logs_auditoria_tenant_id` (tenant_id) · `idx_logs_auditoria_usuario` (usuario_id) · `idx_logs_auditoria_modulo` (tenant_id) · `idx_logs_auditoria_tenant_fecha` (tenant_id) · `idx_logs_auditoria_tenant_id` (tenant_id) · `idx_logs_auditoria_usuario` (usuario_id) · `ux_logs_auditoria_sucesor` (tenant_id, UNIQUE) · `idx_audit_tenant_timestamp` (tenant_id) · `idx_audit_usuario` (usuario_id) · `idx_audit_modulo` (modulo) · `idx_audit_tenant_timestamp` (tenant_id) · `idx_audit_usuario` (usuario_id) · `idx_audit_modulo` (modulo) · `idx_logs_auditoria_tenant_id` (tenant_id) · `idx_logs_auditoria_tenant_fecha` (tenant_id) · `idx_logs_auditoria_usuario` (usuario_id) · `idx_logs_auditoria_modulo` (tenant_id)
+**Índices:** `idx_audit_tenant_timestamp` (tenant_id) · `idx_audit_usuario` (usuario_id) · `idx_audit_modulo` (modulo) · `idx_logs_auditoria_modulo` (tenant_id) · `idx_logs_auditoria_tenant_fecha` (tenant_id) · `idx_logs_auditoria_tenant_id` (tenant_id) · `idx_logs_auditoria_usuario` (usuario_id) · `idx_logs_auditoria_modulo` (tenant_id) · `idx_logs_auditoria_tenant_fecha` (tenant_id) · `idx_logs_auditoria_tenant_id` (tenant_id) · `idx_logs_auditoria_usuario` (usuario_id) · `ux_logs_auditoria_sucesor` (tenant_id, UNIQUE) · `idx_audit_tenant_timestamp` (tenant_id) · `idx_audit_usuario` (usuario_id) · `idx_audit_modulo` (modulo) · `idx_audit_tenant_timestamp` (tenant_id) · `idx_audit_usuario` (usuario_id) · `idx_audit_modulo` (modulo) · `idx_logs_auditoria_tenant_id` (tenant_id) · `idx_logs_auditoria_tenant_fecha` (tenant_id) · `idx_logs_auditoria_usuario` (usuario_id) · `idx_logs_auditoria_modulo` (tenant_id) · `idx_logs_auditoria_tenant_fecha` (tenant_id) · `idx_audit_tenant_timestamp` (tenant_id) · `idx_audit_usuario` (usuario_id) · `idx_audit_modulo` (modulo)
 
 ### `logs_auditoria_v2`
 - **Fuente:** `database/d1/migrations/audit/0003_logs_auditoria_autoincrement.sql` · **RLS:** No configurado
@@ -2409,7 +2567,7 @@ erDiagram
 | `timestamp_utc` | `TEXT` | NOT NULL | — | — |
 
 ### `matriculas`
-- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` · **RLS:** No configurado
+- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 2 - Matricula y Asistencia/esquema_datos.sql` · **RLS:** Activo (p_matriculas_privacidad_select, p_matriculas_privacidad_insert, p_matriculas_privacidad_update, p_matriculas_privacidad_delete)
 
 | Columna | Tipo | Restricciones | Relación FK | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
@@ -2426,7 +2584,7 @@ erDiagram
 | `updated_at` | `TEXT` | NOT NULL | — | — |
 | `created_by` | `TEXT` | NOT NULL | `usuarios.id` | — |
 
-**Índices:** `idx_matriculas_seccion` (seccion_id) · `idx_matriculas_seccion` (seccion_id) · `idx_matriculas_tenant` (tenant_id) · `idx_matriculas_seccion` (seccion_id) · `idx_matriculas_seccion` (seccion_id) · `idx_matriculas_tenant` (tenant_id)
+**Índices:** `idx_matriculas_seccion` (seccion_id) · `idx_matriculas_seccion` (seccion_id) · `idx_matriculas_tenant` (tenant_id) · `idx_matriculas_tenant_seccion_estado` (tenant_id) · `idx_matriculas_seccion` (seccion_id) · `idx_matriculas_seccion` (seccion_id) · `idx_matriculas_tenant` (tenant_id) · `idx_matriculas_tenant_seccion_estado` (tenant_id) · `idx_matriculas_seccion` (seccion_id)
 
 ### `metricas_impacto_ssu`
 - **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 4 - Analitica y Dashboards/esquema_datos.sql` · **RLS:** No configurado
@@ -2467,7 +2625,7 @@ erDiagram
 | `updated_at` | `TIMESTAMP` | NULL | — | — |
 | `CONSTRAINT` | `uq_noticias_tenant_id` | UNIQUE, NULL | — | — |
 
-**Índices:** `idx_noticias_publicadas` (tenant_id) · `idx_noticias_publicadas` (tenant_id) · `idx_noticias_publicadas` (tenant_id) · `idx_noticias_publicadas` (tenant_id)
+**Índices:** `idx_noticias_publicadas` (tenant_id) · `idx_noticias_publicadas` (tenant_id) · `idx_noticias_publicadas` (tenant_id) · `idx_noticias_publicadas` (tenant_id) · `idx_noticias_publicadas` (tenant_id)
 
 ### `noticias_galeria`
 - **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` · **RLS:** No configurado
@@ -2504,7 +2662,7 @@ erDiagram
 | `created_by` | `TEXT` | NOT NULL | `usuarios.id` | — |
 | `CONSTRAINT` | `fk_notificaciones_usuario` | NULL | `usuarios.tenant_id,id` | — |
 
-**Índices:** `idx_notificaciones_no_leidas` (usuario_id) · `idx_notificaciones_no_leidas` (usuario_id) · `idx_notificaciones_retencion` (created_at) · `idx_notificaciones_no_leidas` (usuario_id) · `idx_notificaciones_no_leidas` (usuario_id) · `idx_notificaciones_retencion` (created_at, id)
+**Índices:** `idx_notificaciones_no_leidas` (usuario_id) · `idx_notificaciones_no_leidas` (usuario_id) · `idx_notificaciones_retencion` (created_at) · `idx_notificaciones_no_leidas` (usuario_id) · `idx_notificaciones_no_leidas` (usuario_id) · `idx_notificaciones_retencion` (created_at, id) · `idx_notificaciones_no_leidas` (usuario_id)
 
 ### `operaciones_tenant`
 - **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** Activo (p_operaciones_tenant_bloqueada)
@@ -2521,6 +2679,26 @@ erDiagram
 | `registrado_en` | `timestamptz` | NOT NULL | — | — |
 
 **Índices:** `idx_operaciones_tenant_fecha` (tenant_id) · `idx_operaciones_tenant_fecha` (tenant_id, registrado_en)
+
+### `perfiles_docentes`
+- **Fuente:** `database/d1/migrations/core/0001_esquema.sql` · **RLS:** Activo (p_perfiles_docentes_tenant, p_perfiles_docentes_privacidad_select, p_perfiles_docentes_privacidad_insert, p_perfiles_docentes_privacidad_update, p_perfiles_docentes_privacidad_delete)
+
+| Columna | Tipo | Restricciones | Relación FK | Descripción |
+| :--- | :--- | :--- | :--- | :--- |
+| `id` | `UUID` | PK, NOT NULL | — | — |
+| `tenant_id` | `UUID` | NOT NULL | `instituciones.id` | — |
+| `usuario_id` | `UUID` | NOT NULL | — | — |
+| `especialidad` | `VARCHAR(120)` | NULL | — | — |
+| `grado_academico` | `VARCHAR(120)` | NULL | — | — |
+| `biografia_corta` | `VARCHAR(600)` | NULL | — | — |
+| `foto_url` | `TEXT` | NULL | — | — |
+| `visible_en_portal` | `BOOLEAN` | NOT NULL | — | — |
+| `orden_portal` | `SMALLINT` | NOT NULL | — | — |
+| `created_at` | `TIMESTAMPTZ` | NOT NULL | — | — |
+| `updated_at` | `TIMESTAMPTZ` | NOT NULL | — | — |
+| `created_by` | `UUID` | NOT NULL | `usuarios.id` | — |
+
+**Índices:** `idx_perfiles_docentes_tenant` (tenant_id) · `idx_perfiles_docentes_tenant` (tenant_id)
 
 ### `periodos_academicos`
 - **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 1 - Core y Seguridad/esquema_datos.sql` · **RLS:** No configurado
@@ -2798,7 +2976,7 @@ erDiagram
 **Índices:** `idx_sesiones_familia` (tenant_id) · `idx_sesiones_usuario_activas` (tenant_id) · `idx_sesiones_usuario_activas` (tenant_id, usuario_id, expira_en) · `idx_sesiones_familia` (tenant_id, familia_id)
 
 ### `solicitudes_certificado`
-- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` · **RLS:** No configurado
+- **Fuente:** `D - Base 1 - 01092026/Fase 2/Arquitectura/Squad 5 - Secretaria y Portal Web/esquema_datos.sql` · **RLS:** Activo (p_solicitudes_cert_privacidad_select, p_solicitudes_cert_privacidad_insert, p_solicitudes_cert_privacidad_update, p_solicitudes_cert_privacidad_delete)
 
 | Columna | Tipo | Restricciones | Relación FK | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
@@ -2820,7 +2998,7 @@ erDiagram
 | `created_at` | `TIMESTAMP` | NULL | — | — |
 | `CONSTRAINT` | `fk_solicitudes_estudiante` | NULL | `personas.id` | — |
 
-**Índices:** `idx_certificados_bandeja` (tenant_id) · `idx_certificados_bandeja` (tenant_id) · `idx_certificados_bandeja` (tenant_id) · `idx_certificados_bandeja` (tenant_id)
+**Índices:** `idx_certificados_bandeja` (tenant_id) · `idx_certificados_bandeja` (tenant_id) · `idx_certificados_bandeja` (tenant_id) · `idx_certificados_bandeja` (tenant_id) · `idx_certificados_bandeja` (tenant_id)
 
 ### `squad3_grade_audit_history`
 - **Fuente:** `database/d1/migrations/audit/0001_esquema.sql` · **RLS:** No configurado
@@ -2930,7 +3108,7 @@ erDiagram
 | `foto_url` | `TEXT` | NULL | — | — |
 | `CONSTRAINT` | `fk_usuarios_baja_por` | NULL | `usuarios.tenant_id, id` | — |
 
-**Índices:** `idx_usuarios_tenant` (tenant_id) · `idx_usuarios_dni` (dni) · `idx_usuarios_nombres_trgm` ((nombres) · `uq_usuarios_codigo_siagie` (tenant_id, UNIQUE) · `idx_usuarios_tenant` (tenant_id) · `idx_usuarios_tenant` (tenant_id) · `idx_usuarios_dni` (dni) · `idx_usuarios_nombres_trgm` ((nombres) · `uq_usuarios_codigo_siagie` (tenant_id, UNIQUE) · `idx_usuarios_tenant` (tenant_id) · `idx_usuarios_dni` (dni) · `idx_usuarios_nombres_trgm` ((nombres) · `uq_usuarios_codigo_siagie` (tenant_id, UNIQUE)
+**Índices:** `idx_usuarios_tenant` (tenant_id) · `idx_usuarios_dni` (dni) · `idx_usuarios_nombres_trgm` ((nombres) · `uq_usuarios_codigo_siagie` (tenant_id, UNIQUE) · `idx_usuarios_tenant` (tenant_id) · `idx_usuarios_tenant` (tenant_id) · `idx_usuarios_dni` (dni) · `idx_usuarios_nombres_trgm` ((nombres) · `uq_usuarios_codigo_siagie` (tenant_id, UNIQUE) · `idx_usuarios_tenant` (tenant_id) · `idx_usuarios_dni` (dni) · `idx_usuarios_nombres_trgm` ((nombres) · `uq_usuarios_codigo_siagie` (tenant_id, UNIQUE) · `idx_usuarios_tenant` (tenant_id) · `idx_usuarios_dni` (dni) · `idx_usuarios_nombres_trgm` ((nombres) · `uq_usuarios_codigo_siagie` (tenant_id, UNIQUE)
 
 ### `vm_asistencia_mensual`
 - **Fuente:** `database/migrations/20261122000100_s2_s5_cierre_brechas.sql` · **RLS:** No configurado
@@ -2946,18 +3124,18 @@ erDiagram
 | Columna | Tipo | Restricciones | Relación FK | Descripción |
 | :--- | :--- | :--- | :--- | :--- |
 
-**Índices:** `idx_vm_rendimiento_uid` (seccion_id, UNIQUE) · `idx_vm_rendimiento_uid` (seccion_id, UNIQUE) · `idx_vm_rendimiento_uid` (seccion_id, UNIQUE)
+**Índices:** `idx_vm_rendimiento_uid` (seccion_id, UNIQUE) · `idx_vm_rendimiento_uid` (seccion_id, UNIQUE) · `idx_vm_rendimiento_uid` (seccion_id, UNIQUE) · `idx_vm_rendimiento_uid` (seccion_id, UNIQUE)
 
 ---
 
 ## 5. Enums del Esquema
 
-- **`rol_usuario_enum`**: `SUPERADMIN`, `DIRECTIVO`, `COORDINADOR_ACADEMICO`, `SECRETARIA`, `DOCENTE`, `DOCENTE_CONTRATADO`, `TUTOR_AULA`, `PRACTICANTE`, `AUXILIAR`, `ESTUDIANTE`, `PORTERIA`, `APODERADO` *(database/migrations/20261022000000_baseline_consolidado.sql)*
-- **`estado_usuario_enum`**: `ACTIVO`, `INACTIVO`, `BLOQUEADO`, `PENDIENTE_CAMBIO_CLAVE` *(database/migrations/20261022000000_baseline_consolidado.sql)*
-- **`periodo_academico_tipo_enum`**: `BIMESTRE`, `TRIMESTRE` *(database/migrations/20261022000000_baseline_consolidado.sql)*
-- **`estado_matricula_enum`**: `REGULAR`, `EXTEMPORANEA`, `RETIRADO`, `TRASLADADO` *(database/migrations/20261022000000_baseline_consolidado.sql)*
-- **`estado_asistencia_enum`**: `PRESENTE`, `TARDANZA_JUSTIFICADA`, `TARDANZA_INJUSTIFICADA`, `FALTA_JUSTIFICADA`, `FALTA_INJUSTIFICADA` *(database/migrations/20261022000000_baseline_consolidado.sql)*
-- **`origen_asistencia_enum`**: `KIOSCO_PORTERIA`, `AULA_DOCENTE`, `REGULARIZACION_MANUAL` *(database/migrations/20261022000000_baseline_consolidado.sql)*
-- **`tipo_documento_escolar_enum`**: `BOLETA_NOTAS`, `CERTIFICADO_ESTUDIOS`, `CONSTANCIA_MATRICULA`, `ACTA_OFICIAL`, `CARNE_ESCOLAR`, `CONSTANCIA_CONDUCTA`, `CONSTANCIA_NOTAS` *(database/migrations/20261022000000_baseline_consolidado.sql)*
+- **`rol_usuario_enum`**: `SUPERADMIN`, `DIRECTIVO`, `DOCENTE`, `ESTUDIANTE`, `PORTERIA` *(pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql)*
+- **`estado_usuario_enum`**: `ACTIVO`, `INACTIVO`, `BLOQUEADO`, `PENDIENTE_CAMBIO_CLAVE` *(pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql)*
+- **`periodo_academico_tipo_enum`**: `BIMESTRE`, `TRIMESTRE` *(pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-1-core-y-seguridad/esquema-datos.sql)*
+- **`estado_matricula_enum`**: `REGULAR`, `EXTEMPORANEA`, `RETIRADO`, `TRASLADADO` *(pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-2-matricula-y-asistencia/esquema-datos.sql)*
+- **`estado_asistencia_enum`**: `PRESENTE`, `TARDANZA_JUSTIFICADA`, `TARDANZA_INJUSTIFICADA`, `FALTA_JUSTIFICADA`, `FALTA_INJUSTIFICADA` *(pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-2-matricula-y-asistencia/esquema-datos.sql)*
+- **`origen_asistencia_enum`**: `KIOSCO_PORTERIA`, `AULA_DOCENTE`, `REGULARIZACION_MANUAL` *(pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-2-matricula-y-asistencia/esquema-datos.sql)*
+- **`tipo_documento_escolar_enum`**: `BOLETA_NOTAS`, `CERTIFICADO_ESTUDIOS`, `CONSTANCIA_MATRICULA`, `ACTA_OFICIAL` *(pagpa-docs-repo/03-arquitectura-y-diseno/sdd-squads/squad-5-secretaria-y-portal-web/esquema-datos.sql)*
 - **`nivel_logro_cneb_enum`**: `AD`, `A`, `B`, `C` *(database/migrations/20261022000000_baseline_consolidado.sql)*
 - **`tema_interfaz_enum`**: `CLARO`, `OSCURO`, `SISTEMA` *(database/migrations/20261123000100_s1_preferencias_usuario.sql)*

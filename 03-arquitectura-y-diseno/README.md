@@ -25,8 +25,14 @@ Stack tecnológico, Arquitectura C4, ADRs (001–005), SDDs IEEE 1016 por Squad,
 | `04-backend.md` | [`arquitectura-aplicada/04-backend.md`](arquitectura-aplicada/04-backend.md) |
 | `05-database.md` | [`arquitectura-aplicada/05-database.md`](arquitectura-aplicada/05-database.md) |
 | `06-verificacion-y-pendientes.md` | [`arquitectura-aplicada/06-verificacion-y-pendientes.md`](arquitectura-aplicada/06-verificacion-y-pendientes.md) |
+| `catalogo-rutas.md` | [`arquitectura-aplicada/catalogo-rutas.md`](arquitectura-aplicada/catalogo-rutas.md) |
+| `contexto-proyecto.md` | [`arquitectura-aplicada/contexto-proyecto.md`](arquitectura-aplicada/contexto-proyecto.md) |
 | `routes-map.json` | [`arquitectura-aplicada/routes-map.json`](arquitectura-aplicada/routes-map.json) |
 | `arquitectura-sistema.md` | [`arquitectura-sistema.md`](arquitectura-sistema.md) |
+| `backend-architecture.md` | [`backend-arquitectura/backend-architecture.md`](backend-arquitectura/backend-architecture.md) |
+| `boundaries.json` | [`backend-arquitectura/boundaries.json`](backend-arquitectura/boundaries.json) |
+| `adr-001.md` | [`engineering-playbook/adr/adr-001.md`](engineering-playbook/adr/adr-001.md) |
+| `baseline.json` | [`engineering-playbook/baseline.json`](engineering-playbook/baseline.json) |
 | `guia-rapida-sdd.md` | [`guia-rapida-sdd.md`](guia-rapida-sdd.md) |
 | `indice-arquitectura-sdd.md` | [`indice-arquitectura-sdd.md`](indice-arquitectura-sdd.md) |
 | `plan-fase-3-diseno.md` | [`plan-fase-3-diseno.md`](plan-fase-3-diseno.md) |
@@ -51,6 +57,7 @@ Stack tecnológico, Arquitectura C4, ADRs (001–005), SDDs IEEE 1016 por Squad,
 | `esquema-datos.sql` | [`sdd-squads/squad-5-secretaria-y-portal-web/esquema-datos.sql`](sdd-squads/squad-5-secretaria-y-portal-web/esquema-datos.sql) |
 | `readme.md` | [`sdd-squads/squad-5-secretaria-y-portal-web/readme.md`](sdd-squads/squad-5-secretaria-y-portal-web/readme.md) |
 | `sdd-squad-5.md` | [`sdd-squads/squad-5-secretaria-y-portal-web/sdd-squad-5.md`](sdd-squads/squad-5-secretaria-y-portal-web/sdd-squad-5.md) |
+| `appsec-baseline.md` | [`seguridad-rbac/appsec-baseline.md`](seguridad-rbac/appsec-baseline.md) |
 | `matriz-rbac.md` | [`seguridad-rbac/matriz-rbac.md`](seguridad-rbac/matriz-rbac.md) |
 | `stack-tecnologico-proyecto.md` | [`stack-tecnologico-proyecto.md`](stack-tecnologico-proyecto.md) |
 | `f0-acta-cambio-arquitectura-borrador.md` | [`transicion-f0-f1/f0-acta-cambio-arquitectura-borrador.md`](transicion-f0-f1/f0-acta-cambio-arquitectura-borrador.md) |

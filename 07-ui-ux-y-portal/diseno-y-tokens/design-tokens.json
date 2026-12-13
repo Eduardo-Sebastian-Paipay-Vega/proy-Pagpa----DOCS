@@ -1,0 +1,65 @@
+{
+  "project": "school-management-system",
+  "updatedAt": "2026-12-13",
+  "colorSchemes": [
+    "light"
+  ],
+  "brand": {
+    "primary": "#1D4ED8",
+    "primaryDark": "#1E3A8A",
+    "primaryDeep": "#172554",
+    "primaryLight": "#3B82F6",
+    "secondary": "#F8FAFC",
+    "accent": "#0EA5E9",
+    "surface": "#FFFFFF",
+    "bodyBg": "#FFFFFF",
+    "foreground": "#0F172A",
+    "muted": "#F1F5F9",
+    "mutedForeground": "#475569",
+    "border": "#E2E8F0"
+  },
+  "utilities": {
+    "success": "#16A34A",
+    "error": "#DC2626",
+    "warning": "#D97706",
+    "info": "#2563EB"
+  },
+  "landingOverrides": {
+    "containerSelector": ".landing-page",
+    "primary": "#1D4ED8",
+    "accent": "#0EA5E9",
+    "publicRoutes": [
+      "/",
+      "/niveles",
+      "/admision",
+      "/servicios",
+      "/por-que-elegirnos",
+      "/noticias",
+      "/proyecto",
+      "/proyecto/intranet",
+      "/proyecto/app-asistencias",
+      "/proyecto/equipo",
+      "/testimonios",
+      "/contacto",
+      "/login"
+    ],
+    "observedColors": [],
+    "loadedFonts": []
+  },
+  "typography": {
+    "sans": "Inter, system-ui, sans-serif",
+    "heading": "Plus Jakarta Sans, Inter, sans-serif",
+    "display": "Plus Jakarta Sans, Inter, sans-serif"
+  },
+  "geometry": {
+    "radius": "0.75rem",
+    "sidebarExpanded": "260px",
+    "sidebarCollapsed": "68px"
+  },
+  "focus": {
+    "outlineWidth": "3px",
+    "outlineOffset": "3px",
+    "outlineColor": "#3B82F6"
+  },
+  "observations": []
+}

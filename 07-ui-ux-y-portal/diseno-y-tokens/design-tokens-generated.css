@@ -1,0 +1,64 @@
+/* Generado automáticamente desde docs\diseno\design-tokens.json (school-management-system) — NO editar a mano */
+:root {
+  /* Identidad de marca */
+  --brand-primary: #1D4ED8;
+  --brand-primary-dark: #1E3A8A;
+  --brand-primary-deep: #172554;
+  --brand-primary-light: #3B82F6;
+  --brand-secondary: #F8FAFC;
+  --brand-accent: #0EA5E9;
+  --brand-surface: #FFFFFF;
+  --brand-body-bg: #FFFFFF;
+
+  /* Utilidades de estado */
+  --utility-success: #16A34A;
+  --utility-error: #DC2626;
+  --utility-warning: #D97706;
+  --utility-info: #2563EB;
+
+  /* Tokens semánticos HSL (shadcn/ui + Tailwind) */
+  --background: 0 0% 100%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --primary: 224 76% 48%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 40% 98%;
+  --secondary-foreground: 224 76% 48%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 19% 35%;
+  --accent: 199 89% 48%;
+  --accent-foreground: 224 76% 48%;
+  --destructive: 0 72% 51%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 214 32% 91%;
+  --ring: 224 76% 48%;
+  --radius: 0.75rem;
+
+  /* Enterprise Sidebar */
+  --sidebar-width-expanded: 260px;
+  --sidebar-width-collapsed: 68px;
+  --sidebar-active-text: var(--brand-primary);
+  --sidebar-active-bar: var(--brand-primary);
+
+  /* Foco global */
+  --focus-outline-width: 3px;
+  --focus-outline-offset: 3px;
+  --focus-outline-color: #3B82F6;
+}
+
+/* Puente automático para motion-design-engineer (MDES) */
+.mdes[data-motion-theme="brand"] {
+  --motion-primary: #1D4ED8;
+  --motion-secondary: #F8FAFC;
+  --motion-accent: #0EA5E9;
+  --motion-danger: #DC2626;
+  --motion-surface: #FFFFFF;
+  --motion-stroke: #172554;
+}
+
+/* Overrides aislados del portal público / landing */
+.landing-page {
+  --brand-primary: #1D4ED8;
+  --brand-accent: #0EA5E9;
+}

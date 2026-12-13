@@ -1,0 +1,6 @@
+# Generado automáticamente por /busqueda (seo-cli.mjs)
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://pagpa.org/sitemap.xml

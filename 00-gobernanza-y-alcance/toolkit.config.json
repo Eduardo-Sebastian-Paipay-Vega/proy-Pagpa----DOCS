@@ -1,0 +1,41 @@
+{
+  "project": {
+    "name": "school-management-system",
+    "description": "Proyecto school-management-system"
+  },
+  "stack": {
+    "frontend": "Next.js",
+    "ui_libraries": [
+      "PrimeReact",
+      "shadcn/ui + Radix UI"
+    ],
+    "css_framework": "Tailwind CSS",
+    "backend": "Express",
+    "databases": [
+      "Cloudflare D1"
+    ],
+    "package_managers": [
+      "npm"
+    ]
+  },
+  "paths": {
+    "frontend_dir": "frontend",
+    "backend_dir": "backend",
+    "docs_dir": "docs/architecture",
+    "manuals_dir": "docs/manuales"
+  },
+  "team": {
+    "members": [
+      {
+        "name": "SEBAS",
+        "emails": [
+          "paipayvegabastian@gmail.com"
+        ]
+      }
+    ]
+  },
+  "cloud": {
+    "region": "global",
+    "provider": "cloudflare"
+  }
+}
